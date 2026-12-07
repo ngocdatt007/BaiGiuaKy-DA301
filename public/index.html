@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mộc Sáng Coffee — Data Analytics Agent (DA301 Đề 02)</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #f6f4f0;
+      --surface: #ffffff;
+      --surface-alt: #fbf9f6;
+      --espresso: #2c1d16;
+      --roast: #4e342e;
+      --crema: #c58b4e;
+      --crema-soft: #f3e6d7;
+      --text: #1f2428;
+      --muted: #5e6770;
+      --border: #e4ded6;
+      --pass-bg: #e7f5ed;
+      --pass-fg: #1b6b3a;
+      --warn-bg: #fff4df;
+      --warn-fg: #8c5a00;
+      --fail-bg: #fdebec;
+      --fail-fg: #b4232c;
+      --info-bg: #e8f1fb;
+      --info-fg: #14549c;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(44, 29, 22, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--espresso), var(--roast));
+      color: #fff;
+      padding: 20px 28px;
+      border-bottom: 3px solid var(--crema);
+    }
+    .header-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand-title {
+      margin: 0;
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .brand-sub {
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+      color: #e9dcd1;
+    }
+    .server-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #4ade80;
+    }
+    .dot.err { background: #f87171; }
+
+    main {
+      max-width: 1360px;
+      margin: 22px auto 60px;
+      padding: 0 20px;
+      display: grid;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+    }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--espresso);
+    }
+    .card-subtitle {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Mode Selector & Upload */
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .mode-option {
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      background: var(--surface-alt);
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .mode-option.active {
+      border-color: var(--crema);
+      background: var(--crema-soft);
+    }
+    .mode-option input { margin-top: 4px; accent-color: var(--roast); }
+    .mode-option strong { display: block; color: var(--espresso); font-size: 0.95rem; }
+    .mode-option span { font-size: 0.83rem; color: var(--muted); }
+
+    .upload-panel {
+      display: none;
+      background: var(--surface-alt);
+      border: 1px dashed var(--crema);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .upload-panel.visible { display: block; }
+    .upload-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .file-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .file-box label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--roast);
+      margin-bottom: 5px;
+    }
+    .file-box input[type="file"] {
+      width: 100%;
+      font-size: 0.8rem;
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+    .btn {
+      border: none;
+      border-radius: 9px;
+      padding: 11px 20px;
+      font-weight: 600;
+      font-size: 0.93rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.1s, opacity 0.15s, background 0.15s;
+    }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--roast), var(--espresso));
+      color: #fff;
+      box-shadow: 0 3px 8px rgba(44, 29, 22, 0.22);
+    }
+    .btn-primary:hover:not(:disabled) { opacity: 0.93; }
+    .btn-secondary {
+      background: var(--crema-soft);
+      color: var(--espresso);
+      border: 1px solid var(--crema);
+    }
+    .btn-secondary:hover:not(:disabled) { background: #ebd7c0; }
+    .btn-outline {
+      background: #fff;
+      color: var(--espresso);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      font-size: 0.85rem;
+    }
+    .btn-outline:hover:not(:disabled) { border-color: var(--crema); background: var(--surface-alt); }
+    .btn-approve {
+      background: var(--pass-bg);
+      color: var(--pass-fg);
+      border: 1px solid #9ad3b0;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      margin-top: 8px;
+    }
+
+    .status-banner {
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      display: none;
+    }
+    .status-banner.visible { display: block; }
+    .status-banner.info { background: var(--info-bg); color: var(--info-fg); }
+    .status-banner.error { background: var(--fail-bg); color: var(--fail-fg); }
+    .status-banner.success { background: var(--pass-bg); color: var(--pass-fg); }
+
+    /* Badge & Pills */
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+    .badge-pass { background: var(--pass-bg); color: var(--pass-fg); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-fg); }
+    .badge-fail { background: var(--fail-bg); color: var(--fail-fg); }
+    .badge-info { background: var(--info-bg); color: var(--info-fg); }
+
+    /* Results Container */
+    #resultsSection { display: none; gap: 20px; }
+    #resultsSection.visible { display: grid; }
+
+    /* KPI Hero Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+    }
+    .kpi-tile {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .kpi-tile .lbl {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .kpi-tile .val {
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--espresso);
+      margin-top: 4px;
+    }
+    .kpi-tile .sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* Gates Grid */
+    .gates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .gate-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      background: var(--surface-alt);
+    }
+    .gate-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .gate-title { font-weight: 700; font-size: 0.92rem; color: var(--espresso); }
+    .gate-desc { font-size: 0.83rem; color: var(--muted); margin: 0; }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      min-width: 600px;
+    }
+    th, td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      white-space: nowrap;
+    }
+    th {
+      background: var(--surface-alt);
+      color: var(--roast);
+      font-weight: 700;
+      font-size: 0.8rem;
+      position: sticky;
+      top: 0;
+    }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    td.wrap { white-space: normal; min-width: 220px; }
+    tr:last-child td { border-bottom: none; }
+    tr.row-highlight { background: #fff4f4; }
+    tr.row-total { background: #f6efe7; font-weight: 700; }
+
+    /* Charts */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      gap: 18px;
+    }
+    .chart-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      background: #fff;
+    }
+    .chart-box h4 {
+      margin: 0 0 8px;
+      font-size: 0.92rem;
+      color: var(--espresso);
+    }
+    .chart-canvas-wrap {
+      position: relative;
+      height: 280px;
+      width: 100%;
+    }
+
+    /* Tabs / Filter */
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pill {
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .pill.active {
+      background: var(--espresso);
+      color: #fff;
+      border-color: var(--espresso);
+    }
+
+    .download-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 16px;
+    }
+
+    .replay-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-top: 14px;
+    }
+    .replay-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2.5px solid rgba(255,255,255,0.35);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+      display: none;
+    }
+    .btn.loading .spinner { display: inline-block; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 640px) {
+      .charts-grid { grid-template-columns: 1fr; }
+      .two-col { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1 class="brand-title">Chuỗi Cà Phê Mộc Sáng — Data Analytics Agent</h1>
+        <p class="brand-sub">DA301 Đề 02 · Deterministic Python Sandbox · 4 Skills · 3 HITL Gates · Live QA Engine</p>
+      </div>
+      <div class="server-pill" id="healthBadge">
+        <span class="dot" id="healthDot"></span>
+        <span id="healthText">Đang kết nối FastAPI Server...</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- CONTROL PANEL -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">1. Nguồn Dữ Liệu &amp; Kích Hoạt Agent</h2>
+          <div class="card-subtitle">Chạy thời gian thực trên Deterministic Python Engine (không hard-code số liệu)</div>
+        </div>
+        <span class="badge badge-info" id="runMetaBadge">Chưa chạy pipeline</span>
+      </div>
+
+      <div class="mode-grid">
+        <label class="mode-option active" id="optSample">
+          <input type="radio" name="dataMode" value="sample" checked />
+          <div>
+            <strong>Dùng bộ dữ liệu mẫu Du_lieu/De_02 trên Server</strong>
+            <span>Tích hợp đủ 11 tệp (source_A.csv, source_B.csv, 6 bảng danh mục/sự kiện/chỉ tiêu, replay_batch.csv).</span>
+          </div>
+        </label>
+        <label class="mode-option" id="optUpload">
+          <input type="radio" name="dataMode" value="upload" />
+          <div>
+            <strong>Tải lên tệp CSV tùy chỉnh từ máy tính</strong>
+            <span>Hỗ trợ tải source_A.csv, source_B.csv, replay_batch.csv (tự động chia chunk an toàn &lt; 2 MB cho Vercel).</span>
+          </div>
+        </label>
+      </div>
+
+      <div class="upload-panel" id="uploadPanel">
+        <div class="card-subtitle">
+          Chọn ít nhất <code>source_A.csv</code> hoặc <code>source_B.csv</code> (các bảng không chọn thêm sẽ dùng bản chuẩn từ server để đối chiếu danh mục):
+        </div>
+        <div class="upload-grid">
+          <div class="file-box">
+            <label for="f_source_A">source_A.csv (Bắt buộc / tùy chọn)</label>
+            <input type="file" id="f_source_A" accept=".csv" />
+          </div>
+          <div class="file-box">
+            <label for="f_source_B">source_B.csv (Tùy chọn)</label>
+            <input type="file" id="f_source_B" accept=".csv" />
+          </div>
+          <div class="file-box">
+            <label for="f_replay_batch">replay_batch.csv (Tùy chọn)</label>
+            <input type="file" id="f_replay_batch" accept=".csv" />
+          </div>
+          <div class="file-box">
+            <label for="f_events">events.csv (Tùy chọn)</label>
+            <input type="file" id="f_events" accept=".csv" />
+          </div>
+          <div class="file-box">
+            <label for="f_targets">targets.csv (Tùy chọn)</label>
+            <input type="file" id="f_targets" accept=".csv" />
+          </div>
+          <div class="file-box">
+            <label for="f_units">units.csv / items.csv (Tùy chọn)</label>
+            <input type="file" id="f_units" accept=".csv" />
+            <input type="file" id="f_items" accept=".csv" style="margin-top:6px;" title="items.csv" />
+          </div>
+        </div>
+      </div>
+
+      <div class="action-bar">
+        <button class="btn btn-primary" id="btnActivate">
+          <span class="spinner"></span>
+          <span>Kích hoạt Data Analytics Agent</span>
+        </button>
+        <div class="status-banner" id="runBanner"></div>
+      </div>
+    </section>
+
+    <!-- DYNAMIC RESULTS -->
+    <div id="resultsSection">
+      <!-- HERO 6 KPIs -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">2. Tóm Tắt 6 KPI Toàn Kỳ (Tập Giao Dịch Hoàn Tất — COMPLETED)</h2>
+            <div class="card-subtitle" id="heroSubtitle">Đơn vị tiền tệ: VNĐ · Độ lệch chuẩn EDA dùng quy ước mẫu ddof=1</div>
+          </div>
+          <span class="badge badge-pass" id="execTimeBadge">—</span>
+        </div>
+        <div class="kpi-grid" id="heroKpiGrid"></div>
+      </section>
+
+      <!-- HITL GATES & EXECUTION LOGS -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">3. Nhật Ký 4 Skills Có Timestamp &amp; 03 Chốt Kiểm Tra HITL Gates</h2>
+            <div class="card-subtitle">Tự động dừng nếu vi phạm Gate 1 (Zero-Deletion) hoặc Gate 2 (Fan-out Join) · Lưu dấu vết xác nhận theo thời gian thực</div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a class="btn btn-outline" id="dlConsoleLog" href="#" download="pipeline_console.log">Tải pipeline_console.log</a>
+            <a class="btn btn-outline" id="dlHitlTrace" href="#" download="hitl_gates_trace.json">Tải hitl_gates_trace.json</a>
+          </div>
+        </div>
+        <div class="gates-grid" id="gatesGrid"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Timestamp (+07:00)</th>
+                <th>Bước thực thi</th>
+                <th>Trạng thái</th>
+                <th>Chi tiết thực thi thời gian thực</th>
+              </tr>
+            </thead>
+            <tbody id="logsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- DATA QUALITY & DOWNLOADS -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">4. Đối Soát Chất Lượng Dữ Liệu, Bảo Toàn Ngoại Lai &amp; Xuất Tệp CSV</h2>
+            <div class="card-subtitle">Nguyên tắc Zero-Deletion: toàn bộ bản ghi lỗi/trùng đều được tách truy vết tới từng dòng nguồn</div>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Chỉ tiêu kiểm toán dữ liệu</th>
+                  <th class="num">Giá trị thực tế</th>
+                  <th>Ghi chú kỹ thuật</th>
+                </tr>
+              </thead>
+              <tbody id="dqTableBody"></tbody>
+            </table>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Lý do cách ly (quarantine.csv) &amp; Kiểm toán Fan-out</th>
+                  <th class="num">Số bản ghi / Giá trị</th>
+                </tr>
+              </thead>
+              <tbody id="quarAuditBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="download-bar" id="downloadBar">
+          <a class="btn btn-secondary" id="dlClean" href="#" download="clean.csv">Tải clean.csv</a>
+          <a class="btn btn-outline" id="dlQuar" href="#" download="quarantine.csv">Tải quarantine.csv</a>
+          <a class="btn btn-outline" id="dlDup" href="#" download="duplicates.csv">Tải duplicates.csv</a>
+          <a class="btn btn-outline" id="dlKpi" href="#" download="kpi_summary.csv">Tải kpi_summary.csv</a>
+          <a class="btn btn-outline" id="dlVar" href="#" download="variance_decomposition.csv">Tải variance_decomposition.csv</a>
+        </div>
+      </section>
+
+      <!-- FULL 6 KPI TABLE -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">5. Bảng 6 KPI Chi Tiết (Toàn Kỳ · Quý · Kênh · Vùng · Tháng)</h2>
+            <div class="card-subtitle">Bao gồm KPI riêng Mục 5: Tỷ suất Chiết khấu Bào mòn Lợi nhuận (Promo_Dilution_Ratio)</div>
+          </div>
+          <div class="filter-pills" id="kpiFilters">
+            <button class="pill active" data-scope="ALL">Tất cả (21)</button>
+            <button class="pill" data-scope="Overall">Toàn kỳ</button>
+            <button class="pill" data-scope="Quarter">Quý</button>
+            <button class="pill" data-scope="Channel">Kênh</button>
+            <button class="pill" data-scope="Quarter_x_Channel">Quý × Kênh</button>
+            <button class="pill" data-scope="Region">Vùng</button>
+            <button class="pill" data-scope="Month">Tháng</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Cấp độ</th>
+                <th>Phân khúc</th>
+                <th class="num">Đơn HT</th>
+                <th class="num">DT Thuần (đ)</th>
+                <th class="num">Lợi Nhuận Gộp (đ)</th>
+                <th class="num">Biên LN (%)</th>
+                <th class="num">AOV (đ)</th>
+                <th class="num">Chỉ Tiêu (đ)</th>
+                <th class="num">% Đạt KH</th>
+                <th class="num">Promo Dilution (%)</th>
+              </tr>
+            </thead>
+            <tbody id="kpiTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE CHARTS + EDA -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">6. Trực Quan Hóa EDA &amp; Chẩn Đoán Đa Chiều (Chart.js Live)</h2>
+            <div class="card-subtitle" id="edaSummaryLine">Thống kê mô tả COMPLETED &amp; Tương quan Thời gian chờ — Điểm hài lòng</div>
+          </div>
+        </div>
+        <div class="charts-grid">
+          <div class="chart-box">
+            <h4 id="c1Title">Biểu đồ 1: Phân phối Net_Revenue đơn COMPLETED (Phần lõi &le; 350k VNĐ)</h4>
+            <div class="chart-canvas-wrap"><canvas id="chartHist"></canvas></div>
+          </div>
+          <div class="chart-box">
+            <h4>Biểu đồ 2: Xu hướng Doanh thu thuần theo tháng &amp; kênh (Triệu VNĐ)</h4>
+            <div class="chart-canvas-wrap"><canvas id="chartMonthly"></canvas></div>
+          </div>
+          <div class="chart-box">
+            <h4>Biểu đồ 3: So sánh Kênh Q3 vs Q4 — Biên LN (%) &amp; Tỷ suất Bào mòn KM (%)</h4>
+            <div class="chart-canvas-wrap"><canvas id="chartChannelKpi"></canvas></div>
+          </div>
+          <div class="chart-box">
+            <h4 id="c4Title">Biểu đồ 4: Đường cong Thời gian chờ (Wait Minutes) vs Điểm phản hồi (Event Score)</h4>
+            <div class="chart-canvas-wrap"><canvas id="chartWaitScore"></canvas></div>
+          </div>
+        </div>
+        <div class="table-wrap" style="margin-top: 16px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Kênh bán (Tương quan phân tầng)</th>
+                <th class="num">Số đơn có phản hồi</th>
+                <th class="num">Thời gian chờ TB (phút)</th>
+                <th class="num">Điểm phản hồi TB</th>
+                <th class="num">Spearman &rho;</th>
+                <th class="num">Pearson r</th>
+              </tr>
+            </thead>
+            <tbody id="stratCorrBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- VARIANCE DECOMPOSITION & PVM -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">7. Phân Rã Biến Động Q3 &rarr; Q4/2025 &amp; Mô Hình PVM</h2>
+            <div class="card-subtitle" id="pvmSubtitle">Đối soát 100% tổng thành phần theo Kênh, Danh mục sản phẩm và Khu vực</div>
+          </div>
+          <div class="filter-pills" id="varFilters">
+            <button class="pill active" data-dim="ALL">Tất cả chiều</button>
+            <button class="pill" data-dim="Channel">Kênh bán</button>
+            <button class="pill" data-dim="Category">Danh mục (Category)</button>
+            <button class="pill" data-dim="Region">Khu vực (Region)</button>
+          </div>
+        </div>
+        <div class="kpi-grid" id="pvmGrid" style="margin-bottom: 14px;"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Chiều phân rã</th>
+                <th>Phân khúc</th>
+                <th class="num">Đơn Q3</th>
+                <th class="num">Đơn Q4</th>
+                <th class="num">DT Thuần Q3 (đ)</th>
+                <th class="num">DT Thuần Q4 (đ)</th>
+                <th class="num">&Delta; Doanh thu (đ)</th>
+                <th class="num">% Thay đổi</th>
+                <th class="num">Đóng góp (%)</th>
+                <th class="num">&Delta; Biên LN (đ.%)</th>
+              </tr>
+            </thead>
+            <tbody id="varTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 8 QA TEST CASES & LIVE REPLAY BUTTON -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">8. Bộ Kiểm Thử Tự Động 8 Test Cases &amp; Nạp Lặp Idempotency Trực Tiếp</h2>
+            <div class="card-subtitle">Chứng minh tính toàn vẹn pipeline, chống trùng lặp và cơ chế Rollback khi thiếu cột</div>
+          </div>
+          <span class="badge badge-pass" id="qaBadge">8/8 PASS</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Mã Test</th>
+                <th>Kịch bản kiểm thử</th>
+                <th>Kết quả</th>
+                <th>Bằng chứng thực thi</th>
+              </tr>
+            </thead>
+            <tbody id="qaTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="replay-box">
+          <strong style="color: var(--espresso);">Kiểm thử trực tiếp nạp lặp replay_batch.csv 2 lần liên tiếp (Live Idempotency Sandbox):</strong>
+          <div class="replay-controls">
+            <input type="file" id="liveReplayInput" accept=".csv" title="Chọn replay_batch.csv tùy chỉnh hoặc để trống dùng mặc định" />
+            <button class="btn btn-secondary" id="btnReplayLive">
+              <span class="spinner"></span>
+              <span>Chạy thử replay_batch.csv 2 lần ngay trên Web</span>
+            </button>
+          </div>
+          <div id="replayLiveResult" style="margin-top: 10px; font-size: 0.87rem;"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const fmtInt = (n) => (n == null || isNaN(n)) ? "—" : Math.round(Number(n)).toLocaleString("vi-VN");
+    const fmtDec = (n, d = 2) => (n == null || isNaN(n)) ? "—" : Number(n).toLocaleString("vi-VN", { minimumFractionDigits: d, maximumFractionDigits: d });
+    const fmtVnd = (n) => (n == null || isNaN(n)) ? "—" : Math.round(Number(n)).toLocaleString("vi-VN") + " đ";
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+
+    let currentData = null;
+    let currentSessionId = null;
+    let currentKpiScope = "ALL";
+    let currentVarDim = "ALL";
+    const charts = {};
+
+    function setBanner(msg, type = "info") {
+      const el = document.getElementById("runBanner");
+      if (!msg) { el.className = "status-banner"; el.textContent = ""; return; }
+      el.className = `status-banner visible ${type}`;
+      el.textContent = msg;
+    }
+
+    async function checkHealth() {
+      const dot = document.getElementById("healthDot");
+      const txt = document.getElementById("healthText");
+      try {
+        const res = await fetch("/api/health");
+        const j = await res.json();
+        if (res.ok && j.sample_ready) {
+          dot.className = "dot";
+          txt.textContent = `Server OK · Sẵn sàng ${j.bundled_sample_files.length} tệp De_02`;
+        } else {
+          dot.className = "dot err";
+          txt.textContent = "Server thiếu tệp mẫu De_02";
+        }
+      } catch (e) {
+        dot.className = "dot err";
+        txt.textContent = "Không kết nối được API";
+      }
+    }
+
+    // Mode toggle
+    document.querySelectorAll('input[name="dataMode"]').forEach((r) => {
+      r.addEventListener("change", () => {
+        const isUp = r.value === "upload" && r.checked;
+        document.getElementById("optSample").classList.toggle("active", !isUp);
+        document.getElementById("optUpload").classList.toggle("active", isUp);
+        document.getElementById("uploadPanel").classList.toggle("visible", isUp);
+      });
+    });
+
+    async function stageFileInChunks(sessionId, targetFilename, fileObj) {
+      const CHUNK_SIZE = 2 * 1024 * 1024; // 2 MB keeps every Vercel upload safely below 4.5 MB cap
+      const totalChunks = Math.max(1, Math.ceil(fileObj.size / CHUNK_SIZE));
+      for (let i = 0; i < totalChunks; i++) {
+        const start = i * CHUNK_SIZE;
+        const end = Math.min(fileObj.size, start + CHUNK_SIZE);
+        const blob = fileObj.slice(start, end);
+        const fd = new FormData();
+        fd.append("session_id", sessionId);
+        fd.append("filename", targetFilename);
+        fd.append("chunk_index", String(i));
+        fd.append("total_chunks", String(totalChunks));
+        fd.append("file", blob, targetFilename);
+        const resp = await fetch("/api/upload-stage", { method: "POST", body: fd });
+        if (!resp.ok) {
+          const err = await resp.json().catch(() => ({}));
+          throw new Error(err.detail || `Lỗi upload ${targetFilename} (${resp.status})`);
+        }
+      }
+    }
+
+    document.getElementById("btnActivate").addEventListener("click", async () => {
+      const btn = document.getElementById("btnActivate");
+      btn.disabled = true;
+      btn.classList.add("loading");
+      const mode = document.querySelector('input[name="dataMode"]:checked').value;
+
+      try {
+        const fd = new FormData();
+        if (mode === "upload") {
+          const slots = [
+            ["f_source_A", "source_A.csv"],
+            ["f_source_B", "source_B.csv"],
+            ["f_replay_batch", "replay_batch.csv"],
+            ["f_events", "events.csv"],
+            ["f_targets", "targets.csv"],
+            ["f_units", "units.csv"],
+            ["f_items", "items.csv"],
+          ];
+          const chosen = [];
+          for (const [id, name] of slots) {
+            const inp = document.getElementById(id);
+            if (inp && inp.files && inp.files[0]) chosen.push([name, inp.files[0]]);
+          }
+          if (chosen.length === 0) {
+            throw new Error("Vui lòng chọn ít nhất 1 tệp CSV (ví dụ source_A.csv) hoặc chuyển về chế độ dữ liệu mẫu.");
+          }
+          const sid = "sess_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+          for (const [name, fObj] of chosen) {
+            setBanner(`Đang tải ${name} (${(fObj.size / 1048576).toFixed(2)} MB)...`, "info");
+            await stageFileInChunks(sid, name, fObj);
+          }
+          currentSessionId = sid;
+          fd.append("session_id", sid);
+        } else {
+          currentSessionId = null;
+        }
+
+        setBanner("Đang chạy 4 Skills & đối soát 3 HITL Gates trên Deterministic Sandbox...", "info");
+        const res = await fetch("/api/analyze", { method: "POST", body: fd });
+        const payload = await res.json();
+        if (!res.ok) {
+          throw new Error(payload.detail || `Pipeline dừng (HTTP ${res.status})`);
+        }
+        currentData = payload;
+        renderDashboard(payload);
+        setBanner(`Hoàn tất thực thi thực tế (${payload.execution_time_ms} ms) · Run ID: ${payload.run_id}`, "success");
+      } catch (err) {
+        setBanner(`Dừng Pipeline: ${err.message}`, "error");
+      } finally {
+        btn.disabled = false;
+        btn.classList.remove("loading");
+      }
+    });
+
+    function renderDashboard(d) {
+      document.getElementById("resultsSection").classList.add("visible");
+      document.getElementById("runMetaBadge").textContent = `Run ID: ${d.run_id} · ${d.data_quality.raw_rows.toLocaleString("vi-VN")} dòng thô`;
+      document.getElementById("execTimeBadge").textContent = `Xử lý xong trong ${d.execution_time_ms} ms`;
+
+      // Downloads
+      const q = `?run_id=${encodeURIComponent(d.run_id)}`;
+      document.getElementById("dlClean").href = `/api/download/clean.csv${q}`;
+      document.getElementById("dlQuar").href = `/api/download/quarantine.csv${q}`;
+      document.getElementById("dlDup").href = `/api/download/duplicates.csv${q}`;
+      document.getElementById("dlKpi").href = `/api/download/kpi_summary.csv${q}`;
+      document.getElementById("dlVar").href = `/api/download/variance_decomposition.csv${q}`;
+      document.getElementById("dlConsoleLog").href = `/api/download/pipeline_console.log${q}`;
+      document.getElementById("dlHitlTrace").href = `/api/download/hitl_gates_trace.json${q}`;
+
+      // Hero 6 KPIs
+      const ov = d.kpis.find((k) => k.Scope_Type === "Overall") || d.kpis[0];
+      const eda = d.eda.descriptive;
+      document.getElementById("heroSubtitle").textContent =
+        `Tập COMPLETED (${fmtInt(ov.Completed_Orders)} đơn) · Mean=${fmtVnd(eda.mean)} · Median=${fmtVnd(eda.median)} · Std(ddof=1)=${fmtVnd(eda.std_ddof1)} · P25–P75: ${fmtInt(eda.p25)}–${fmtInt(eda.p75)} đ`;
+
+      const heroCards = [
+        { lbl: "1. Doanh Thu Thuần (Net_Revenue)", val: fmtVnd(ov.Net_Revenue_VND), sub: `Gross: ${fmtVnd(ov.Gross_Revenue_VND)}` },
+        { lbl: "2. Lợi Nhuận Gộp (Gross_Profit)", val: fmtVnd(ov.Gross_Profit_VND), sub: `COGS: ${fmtVnd(ov.COGS_VND)}` },
+        { lbl: "3. Biên Lợi Nhuận Gộp", val: `${fmtDec(ov.Gross_Margin_Pct)}%`, sub: `Lệch phải Skewness: ${fmtDec(eda.skewness)}` },
+        { lbl: "4. Giá Trị Đơn TB (AOV)", val: fmtVnd(ov.AOV_VND), sub: `Max PTY_05: ${fmtVnd(eda.pty05_max)}` },
+        { lbl: "5. Đạt Chỉ Tiêu (Targets)", val: `${fmtDec(ov.Target_Achievement_Pct)}%`, sub: `Mục tiêu: ${fmtVnd(ov.Target_Revenue_VND)}` },
+        { lbl: "6. Promo Dilution Ratio", val: `${fmtDec(ov.Promo_Dilution_Ratio_Pct)}%`, sub: `Chiết khấu: ${fmtVnd(ov.Discount_Amount_VND)}` },
+      ];
+      document.getElementById("heroKpiGrid").innerHTML = heroCards
+        .map((c) => `<div class="kpi-tile"><div class="lbl">${esc(c.lbl)}</div><div class="val">${esc(c.val)}</div><div class="sub">${esc(c.sub)}</div></div>`)
+        .join("");
+
+      // 3 HITL Gates
+      const g1 = d.hitl_gates.gate_1_data_integrity;
+      const g2 = d.hitl_gates.gate_2_prejoin_reconciliation;
+      const g3 = d.hitl_gates.gate_3_executive_release;
+      document.getElementById("gatesGrid").innerHTML = `
+        <div class="gate-card">
+          <div class="gate-top">
+            <span class="gate-title">HITL Gate 1 — Data Integrity</span>
+            <span class="badge ${g1.passed ? "badge-pass" : "badge-fail"}">${g1.passed ? "PASSED" : "BLOCKED"}</span>
+          </div>
+          <p class="gate-desc">Bảo toàn Zero-Deletion: <strong>${fmtInt(g1.raw_rows)}</strong> = ${fmtInt(g1.clean)} (clean) + ${fmtInt(g1.quarantine)} (quarantine) + ${fmtInt(g1.duplicates)} (duplicates).<br/><small>Xác nhận: <code>${esc(g1.checked_at || "—")}</code></small></p>
+        </div>
+        <div class="gate-card">
+          <div class="gate-top">
+            <span class="gate-title">HITL Gate 2 — Pre-Join &amp; Reconciliation</span>
+            <span class="badge ${g2.passed ? "badge-pass" : "badge-fail"}">${g2.passed ? "PASSED" : "BLOCKED"}</span>
+          </div>
+          <p class="gate-desc">Events Fan-out = <strong>${fmtInt(g2.events_fanout_rows)}</strong> dòng; Sai số Net_Revenue sau nối bảng = <strong>${g2.net_rev_diff} đ</strong>; Targets đối soát ${fmtInt(g2.targets_cells)} ô.<br/><small>Xác nhận: <code>${esc(g2.checked_at || "—")}</code></small></p>
+        </div>
+        <div class="gate-card" id="gate3Card">
+          <div class="gate-top">
+            <span class="gate-title">HITL Gate 3 — Executive Release</span>
+            <span class="badge badge-warn" id="gate3Badge">${esc(g3.status)}</span>
+          </div>
+          <p class="gate-desc">Cảnh báo phản hồi tự nguyện chỉ <strong>${fmtInt(g3.feedback_orders)}/${fmtInt(g3.completed_orders)}</strong> đơn (${g3.feedback_pct}%), Spearman &rho; = ${g3.spearman_rho}. Cần con người phê duyệt.<br/><small id="gate3Timestamp">Kiểm tra: <code>${esc(g3.checked_at || "—")}</code></small></p>
+          <input type="text" id="gate3Reviewer" value="Giảng viên / Analytics Lead" aria-label="Người phê duyệt Gate 3" style="width:100%; margin-top:8px; padding:6px 8px; border:1px solid var(--border); border-radius:6px; font-size:0.8rem;" />
+          <button class="btn btn-approve" id="btnApproveGate3">Phê duyệt phát hành (Human Sign-off)</button>
+        </div>
+      `;
+
+      const renderLogsTable = (logs) => {
+        document.getElementById("logsTableBody").innerHTML = logs
+          .map((l) => {
+            const cls = (l.status === "PASSED" || l.status === "DONE" || l.status === "APPROVED_BY_HUMAN")
+              ? "badge-pass"
+              : (l.status === "REQUIRES_REVIEW" ? "badge-warn" : "badge-info");
+            return `<tr><td><code>${esc(l.timestamp || "—")}</code></td><td><strong>${esc(l.step)}</strong></td><td><span class="badge ${cls}">${esc(l.status)}</span></td><td class="wrap">${esc(l.detail)}</td></tr>`;
+          })
+          .join("");
+      };
+
+      document.getElementById("btnApproveGate3").addEventListener("click", async () => {
+        const approveBtn = document.getElementById("btnApproveGate3");
+        const reviewerVal = document.getElementById("gate3Reviewer")?.value?.trim() || "Giảng viên / Analytics Lead";
+        approveBtn.disabled = true;
+        try {
+          const fd = new FormData();
+          fd.append("run_id", d.run_id);
+          fd.append("gate", "gate_3_executive_release");
+          fd.append("reviewer", reviewerVal);
+          fd.append("decision", "APPROVED_BY_HUMAN");
+          const resp = await fetch("/api/hitl-signoff", { method: "POST", body: fd });
+          const resJson = await resp.json();
+          if (!resp.ok) throw new Error(resJson.detail || "Sign-off failed");
+          const b = document.getElementById("gate3Badge");
+          b.className = "badge badge-pass";
+          b.textContent = resJson.decision;
+          document.getElementById("gate3Timestamp").innerHTML = `Đã ký duyệt lúc <code>${esc(resJson.signed_at)}</code> bởi <strong>${esc(resJson.reviewer)}</strong>`;
+          approveBtn.textContent = "Đã lưu dấu vết Sign-off trên Server";
+          renderLogsTable(resJson.execution_logs);
+        } catch (err) {
+          approveBtn.disabled = false;
+          alert("Không ghi được dấu vết HITL Gate 3: " + err.message);
+        }
+      });
+
+      // Logs
+      renderLogsTable(d.execution_logs);
+
+      // Data Quality Table
+      const dq = d.data_quality;
+      const dqRows = [
+        ["Tổng dòng thô đầu vào (source_A + source_B)", fmtInt(dq.raw_rows), "100% gắn source_file & source_row"],
+        ["Dòng sạch hợp lệ (clean.csv)", fmtInt(dq.clean_rows), `COMPLETED: ${fmtInt(dq.completed_orders)} | CANCELLED: ${fmtInt(dq.cancelled_orders)}`],
+        ["Dòng cách ly lỗi (quarantine.csv)", fmtInt(dq.quarantine_rows), "Zero-Deletion, giữ nguyên NaN/giá trị lỗi + reason"],
+        ["Dòng trùng khóa record_id (duplicates.csv)", fmtInt(dq.duplicates_rows), `Theo nguồn: ${Object.entries(dq.duplicates_by_source).map(([k,v]) => `${k}: ${v}`).join(", ")}`],
+        ["Chuẩn hóa chuỗi dirty sales_channel", fmtInt(dq.raw_dirty_channels_fixed), "Tai_Quan · Mang_Di · Giao_Tan_Noi"],
+        ["Cứu dữ liệu unit_id dính khoảng trắng đầu", fmtInt(dq.raw_leading_space_units_fixed), "Trim + Uppercase trước khi kiểm định danh mục"],
+        ["Ngoại lai hợp lệ giữ lại (is_outlier == True)", fmtInt(dq.outliers_total), `Trong đó PTY_05 (đơn nhóm/DN): ${fmtInt(dq.outliers_pty05)} đơn`],
+      ];
+      document.getElementById("dqTableBody").innerHTML = dqRows
+        .map(([k, v, n]) => `<tr><td>${esc(k)}</td><td class="num"><strong>${esc(v)}</strong></td><td class="wrap">${esc(n)}</td></tr>`)
+        .join("");
+
+      const bug = d.bug_audit;
+      const quarRows = [
+        ...Object.entries(dq.quarantine_by_reason).map(([r, c]) => [r, fmtInt(c)]),
+        ["Kiểm toán Fan-out trước đây (nối thẳng events.csv)", `${fmtInt(bug.before_fanout_rows)} dòng (+${fmtInt(bug.extra_fanout_rows)} dòng phình)`],
+        ["Doanh thu ảo gây ra bởi lỗi Fan-out (đã ngăn chặn)", `+${fmtVnd(bug.inflated_revenue_vnd)}`],
+      ];
+      document.getElementById("quarAuditBody").innerHTML = quarRows
+        .map(([r, c]) => `<tr><td class="wrap">${esc(r)}</td><td class="num"><strong>${esc(c)}</strong></td></tr>`)
+        .join("");
+
+      renderKpiTable();
+      renderVarianceTable();
+      renderCharts(d);
+
+      // Stratified corr
+      document.getElementById("edaSummaryLine").textContent =
+        `Độ lệch chuẩn ddof=1: ${fmtVnd(eda.std_ddof1)} · Spearman ρ = ${d.eda.correlation.spearman_rho} · Pearson r = ${d.eda.correlation.pearson_r} (n = ${fmtInt(d.eda.correlation.n_pairs)} phản hồi)`;
+      document.getElementById("stratCorrBody").innerHTML = d.eda.stratified_correlation
+        .map((r) => `<tr><td><strong>${esc(r.sales_channel)}</strong></td><td class="num">${fmtInt(r.n_feedback)}</td><td class="num">${fmtDec(r.wait_mean)}</td><td class="num">${fmtDec(r.score_mean)}</td><td class="num">${fmtDec(r.spearman_rho, 4)}</td><td class="num">${fmtDec(r.pearson_r, 4)}</td></tr>`)
+        .join("");
+
+      // QA Tests
+      const passCount = d.qa_tests.filter((t) => t.status === "PASS").length;
+      const qaBadge = document.getElementById("qaBadge");
+      qaBadge.textContent = `${passCount}/${d.qa_tests.length} PASS`;
+      qaBadge.className = `badge ${passCount === d.qa_tests.length ? "badge-pass" : "badge-fail"}`;
+      document.getElementById("qaTableBody").innerHTML = d.qa_tests
+        .map((t) => `<tr><td><strong>${esc(t.id)}</strong></td><td>${esc(t.name)}</td><td><span class="badge ${t.status === "PASS" ? "badge-pass" : "badge-fail"}">${esc(t.status)}</span></td><td class="wrap">${esc(t.detail)}</td></tr>`)
+        .join("");
+
+      renderReplaySummary(d.replay_summary.run1, d.replay_summary.run2, "replay_batch.csv (tích hợp từ pipeline)");
+    }
+
+    function renderKpiTable() {
+      if (!currentData) return;
+      const rows = currentData.kpis.filter((r) => currentKpiScope === "ALL" || r.Scope_Type === currentKpiScope);
+      document.getElementById("kpiTableBody").innerHTML = rows
+        .map((r) => {
+          const hot = r.Promo_Dilution_Ratio_Pct != null && r.Promo_Dilution_Ratio_Pct >= 20;
+          return `<tr class="${hot ? "row-highlight" : ""}">
+            <td>${esc(r.Scope_Type)}</td>
+            <td><strong>${esc(r.Scope_Value)}</strong></td>
+            <td class="num">${fmtInt(r.Completed_Orders)}</td>
+            <td class="num">${fmtInt(r.Net_Revenue_VND)}</td>
+            <td class="num">${fmtInt(r.Gross_Profit_VND)}</td>
+            <td class="num">${fmtDec(r.Gross_Margin_Pct)}%</td>
+            <td class="num">${fmtInt(r.AOV_VND)}</td>
+            <td class="num">${r.Target_Revenue_VND != null ? fmtInt(r.Target_Revenue_VND) : "—"}</td>
+            <td class="num">${r.Target_Achievement_Pct != null ? fmtDec(r.Target_Achievement_Pct) + "%" : "—"}</td>
+            <td class="num"><strong>${r.Promo_Dilution_Ratio_Pct != null ? fmtDec(r.Promo_Dilution_Ratio_Pct) + "%" : esc(r.Promo_Dilution_Flag)}</strong></td>
+          </tr>`;
+        })
+        .join("");
+    }
+
+    function renderVarianceTable() {
+      if (!currentData) return;
+      const pvm = currentData.pvm_q3_to_q4;
+      document.getElementById("pvmGrid").innerHTML = [
+        { lbl: "Price Effect (Q3→Q4)", val: fmtVnd(pvm.price_effect_vnd), sub: "Tác động giảm giá / chiết khấu thực tế" },
+        { lbl: "Volume Effect (Q3→Q4)", val: fmtVnd(pvm.volume_effect_vnd), sub: "Tác động tăng số lượng ly/sản phẩm" },
+        { lbl: "Mix Effect (Q3→Q4)", val: fmtVnd(pvm.mix_effect_vnd), sub: "Dịch chuyển cơ cấu danh mục/kênh" },
+        { lbl: "Tổng Biến Động (Δ Net_Rev)", val: fmtVnd(pvm.total_delta_vnd), sub: "Price + Volume + Mix (Sai số = 0 đ)" },
+      ].map((c) => `<div class="kpi-tile"><div class="lbl">${esc(c.lbl)}</div><div class="val">${esc(c.val)}</div><div class="sub">${esc(c.sub)}</div></div>`).join("");
+
+      const rows = currentData.variance_decomposition.filter((r) => currentVarDim === "ALL" || r.Dimension === currentVarDim);
+      document.getElementById("varTableBody").innerHTML = rows
+        .map((r) => {
+          const isTot = r.Segment === "TOTAL";
+          return `<tr class="${isTot ? "row-total" : ""}">
+            <td>${esc(r.Dimension)}</td>
+            <td><strong>${esc(r.Segment)}</strong></td>
+            <td class="num">${fmtInt(r.Q3_Orders)}</td>
+            <td class="num">${fmtInt(r.Q4_Orders)}</td>
+            <td class="num">${fmtInt(r.Q3_Net_Revenue_VND)}</td>
+            <td class="num">${fmtInt(r.Q4_Net_Revenue_VND)}</td>
+            <td class="num">${fmtInt(r.Delta_Net_Revenue_VND)}</td>
+            <td class="num">${fmtDec(r.Delta_Net_Revenue_Pct)}%</td>
+            <td class="num">${fmtDec(r.Contribution_Pct)}%</td>
+            <td class="num">${r.GM_Change_pp > 0 ? "+" : ""}${fmtDec(r.GM_Change_pp)} pp</td>
+          </tr>`;
+        })
+        .join("");
+    }
+
+    function destroyChart(id) {
+      if (charts[id]) { charts[id].destroy(); delete charts[id]; }
+    }
+
+    function renderCharts(d) {
+      const eda = d.eda;
+      // Chart 1: Histogram
+      destroyChart("hist");
+      charts.hist = new Chart(document.getElementById("chartHist"), {
+        type: "bar",
+        data: {
+          labels: eda.hist_bins.map((b) => b.label),
+          datasets: [{
+            label: "Số đơn COMPLETED",
+            data: eda.hist_bins.map((b) => b.count),
+            backgroundColor: "rgba(197, 139, 78, 0.78)",
+            borderColor: "#4e342e",
+            borderWidth: 1,
+          }],
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } },
+      });
+
+      // Chart 2: Monthly trend by channel
+      destroyChart("monthly");
+      const ms = eda.monthly_series;
+      charts.monthly = new Chart(document.getElementById("chartMonthly"), {
+        type: "line",
+        data: {
+          labels: ms.months,
+          datasets: [
+            { label: "Tại quán", data: ms.net_rev_mil.Tai_Quan || [], borderColor: "#2c1d16", backgroundColor: "#2c1d16", tension: 0.25 },
+            { label: "Mang đi", data: ms.net_rev_mil.Mang_Di || [], borderColor: "#1b6b3a", backgroundColor: "#1b6b3a", tension: 0.25 },
+            { label: "Giao tận nơi", data: ms.net_rev_mil.Giao_Tan_Noi || [], borderColor: "#b4232c", backgroundColor: "#b4232c", borderWidth: 3, tension: 0.25 },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { y: { title: { display: true, text: "Triệu VNĐ" } } },
+        },
+      });
+
+      // Chart 3: Q3 vs Q4 Channel Comparison (Promo Dilution & Gross Margin)
+      destroyChart("chKpi");
+      const qx = d.kpis.filter((k) => k.Scope_Type === "Quarter_x_Channel");
+      const channels = ["Tai_Quan", "Mang_Di", "Giao_Tan_Noi"];
+      const getVal = (q, ch, field) => {
+        const hit = qx.find((x) => x.Scope_Value === `${q}__${ch}`);
+        return hit ? hit[field] : 0;
+      };
+      charts.chKpi = new Chart(document.getElementById("chartChannelKpi"), {
+        type: "bar",
+        data: {
+          labels: channels,
+          datasets: [
+            { label: "Biên LN Q3 (%)", data: channels.map((c) => getVal("Q3_2025", c, "Gross_Margin_Pct")), backgroundColor: "#8d6e63" },
+            { label: "Biên LN Q4 (%)", data: channels.map((c) => getVal("Q4_2025", c, "Gross_Margin_Pct")), backgroundColor: "#2c1d16" },
+            { label: "Promo Dilution Q3 (%)", data: channels.map((c) => getVal("Q3_2025", c, "Promo_Dilution_Ratio_Pct")), backgroundColor: "#f3c68f" },
+            { label: "Promo Dilution Q4 (%)", data: channels.map((c) => getVal("Q4_2025", c, "Promo_Dilution_Ratio_Pct")), backgroundColor: "#c62828" },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { y: { title: { display: true, text: "%" } } },
+        },
+      });
+
+      // Chart 4: Wait minutes vs Event Score
+      destroyChart("waitScore");
+      const ws = eda.wait_score_series || [];
+      charts.waitScore = new Chart(document.getElementById("chartWaitScore"), {
+        type: "line",
+        data: {
+          labels: ws.map((p) => `${p.wait} phút`),
+          datasets: [{
+            label: "Điểm phản hồi TB (event_score)",
+            data: ws.map((p) => p.score),
+            borderColor: "#14549c",
+            backgroundColor: "rgba(20, 84, 156, 0.14)",
+            fill: true,
+            tension: 0.3,
+          }],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { y: { min: 1, max: 5, title: { display: true, text: "Điểm (1–5)" } } },
+        },
+      });
+    }
+
+    document.getElementById("kpiFilters").addEventListener("click", (e) => {
+      const btn = e.target.closest(".pill");
+      if (!btn) return;
+      document.querySelectorAll("#kpiFilters .pill").forEach((p) => p.classList.remove("active"));
+      btn.classList.add("active");
+      currentKpiScope = btn.dataset.scope;
+      renderKpiTable();
+    });
+
+    document.getElementById("varFilters").addEventListener("click", (e) => {
+      const btn = e.target.closest(".pill");
+      if (!btn) return;
+      document.querySelectorAll("#varFilters .pill").forEach((p) => p.classList.remove("active"));
+      btn.classList.add("active");
+      currentVarDim = btn.dataset.dim;
+      renderVarianceTable();
+    });
+
+    function renderReplaySummary(r1, r2, srcLabel, status = "PASS", diff = 0) {
+      document.getElementById("replayLiveResult").innerHTML = `
+        <span class="badge ${status === "PASS" ? "badge-pass" : "badge-fail"}">${esc(status)}</span>
+        <strong style="margin-left:6px;">Nguồn: ${esc(srcLabel)}</strong>
+        <ul style="margin: 6px 0 0; padding-left: 18px;">
+          <li><strong>Lần 1:</strong> Nạp ${fmtInt(r1.incoming_rows)} dòng → Bỏ qua <strong>${fmtInt(r1.skipped_duplicate_rows)}</strong> trùng, thêm <strong>+${fmtInt(r1.added_clean_rows)}</strong> dòng sạch mới (${fmtInt(r1.resulting_clean_rows)} dòng clean · Net_Rev = ${fmtVnd(r1.resulting_net_rev_completed)} · ${r1.elapsed_ms} ms).</li>
+          <li><strong>Lần 2 (Lũy đẳng):</strong> Nạp lại nguyên lô → Bỏ qua <strong>${fmtInt(r2.skipped_duplicate_rows)}</strong> trùng, thêm <strong>+${fmtInt(r2.added_clean_rows)}</strong> dòng mới · Sai số doanh thu Lần 2 vs Lần 1 = <strong>${fmtDec(diff, 6)} đ</strong> (${r2.elapsed_ms} ms).</li>
+        </ul>
+      `;
+    }
+
+    document.getElementById("btnReplayLive").addEventListener("click", async () => {
+      const btn = document.getElementById("btnReplayLive");
+      btn.disabled = true;
+      btn.classList.add("loading");
+      try {
+        const fd = new FormData();
+        if (currentData?.run_id) fd.append("run_id", currentData.run_id);
+        if (currentSessionId) fd.append("session_id", currentSessionId);
+        const fIn = document.getElementById("liveReplayInput");
+        if (fIn.files && fIn.files[0]) fd.append("replay_batch", fIn.files[0]);
+        const res = await fetch("/api/replay-test", { method: "POST", body: fd });
+        const j = await res.json();
+        if (!res.ok) throw new Error(j.detail || "Replay failed");
+        renderReplaySummary(j.run1, j.run2, j.replay_source, j.status, j.revenue_diff_run2_vs_run1);
+      } catch (err) {
+        document.getElementById("replayLiveResult").innerHTML = `<span class="badge badge-fail">ERROR</span> ${esc(err.message)}`;
+      } finally {
+        btn.disabled = false;
+        btn.classList.remove("loading");
+      }
+    });
+
+    checkHealth();
+  </script>
+</body>
+</html>

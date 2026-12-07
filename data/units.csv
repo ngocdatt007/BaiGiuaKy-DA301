@@ -1,0 +1,13 @@
+unit_id,unit_name,region,city,store_tier
+MS_HN_01,Moc Sang Hoan Kiem,Mien Bac,Ha Noi,Flagship
+MS_HN_02,Moc Sang Cau Giay,Mien Bac,Ha Noi,Standard
+MS_HN_03,Moc Sang Ha Dong,Mien Bac,Ha Noi,Standard
+MS_HP_01,Moc Sang Hai Phong,Mien Bac,Hai Phong,Standard
+MS_DN_01,Moc Sang Hai Chau,Mien Trung,Da Nang,Flagship
+MS_DN_02,Moc Sang Son Tra,Mien Trung,Da Nang,Kiosk
+MS_NT_01,Moc Sang Nha Trang,Mien Trung,Khanh Hoa,Standard
+MS_HCM_01,Moc Sang Nguyen Hue,Mien Nam,TP HCM,Flagship
+MS_HCM_02,Moc Sang Phu Nhuan,Mien Nam,TP HCM,Standard
+MS_HCM_03,Moc Sang Thu Duc,Mien Nam,TP HCM,Standard
+MS_HCM_04,Moc Sang Quan 7,Mien Nam,TP HCM,Kiosk
+MS_CT_01,Moc Sang Ninh Kieu,Mien Nam,Can Tho,Standard

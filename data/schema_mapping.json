@@ -1,0 +1,79 @@
+{
+  "dataset_name": "Chuoi Ca Phe Moc Sang - De 02",
+  "raw_sources": [
+    "source_A.csv",
+    "source_B.csv"
+  ],
+  "expected_total_raw_rows": 48480,
+  "primary_key": "record_id",
+  "required_columns": [
+    "record_id",
+    "order_timestamp",
+    "unit_id",
+    "item_id",
+    "party_id",
+    "context_id",
+    "sales_channel",
+    "quantity",
+    "unit_price",
+    "discount_pct",
+    "gross_revenue",
+    "discount_amount",
+    "net_revenue",
+    "cogs",
+    "wait_minutes",
+    "order_status"
+  ],
+  "normalization_rules": {
+    "sales_channel": {
+      "trim_whitespace": true,
+      "mapping": {
+        "tai_quan": "Tai_Quan",
+        "mang_di": "Mang_Di",
+        "giao_tan_noi": "Giao_Tan_Noi"
+      }
+    },
+    "order_timestamp": "YYYY-MM-DD HH:MM:SS"
+  },
+  "validation_rules": {
+    "quantity": "> 0",
+    "unit_price": "not_null and > 0",
+    "order_timestamp": "not_null and valid_datetime",
+    "item_id": "must exist in items.csv",
+    "unit_id": "must exist in units.csv",
+    "outlier_policy": "retain valid corporate orders (quantity >= 20 or wait_minutes >= 35) with flag is_outlier=True"
+  },
+  "joins": [
+    {
+      "table": "units.csv",
+      "left_key": "unit_id",
+      "right_key": "unit_id",
+      "type": "left"
+    },
+    {
+      "table": "items.csv",
+      "left_key": "item_id",
+      "right_key": "item_id",
+      "type": "left"
+    },
+    {
+      "table": "parties.csv",
+      "left_key": "party_id",
+      "right_key": "party_id",
+      "type": "left"
+    },
+    {
+      "table": "context.csv",
+      "left_key": "context_id",
+      "right_key": "context_id",
+      "type": "left"
+    },
+    {
+      "table": "events.csv",
+      "left_key": "record_id",
+      "right_key": "record_id",
+      "pre_aggregate": "groupby(record_id) -> event_score_mean, event_count",
+      "type": "left"
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "run_id": "DA301_20261207_084751_a364cd",
+  "started_at": "2026-12-07T08:47:51.499+07:00",
+  "completed_at": "2026-12-07T08:48:07.708+07:00",
+  "total_elapsed_ms": 16209.16,
+  "stage_timings_ms": {
+    "skill_1_data_prep": 2578.56,
+    "skill_2_eda_hypothesis": 10453.3,
+    "skill_3_kpi_diagnostic": 1315.88,
+    "skill_4_qa_testing_deploy": 1484.01
+  },
+  "environment": {
+    "python": "3.12.8",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "pandas": "3.1.1",
+    "numpy": "2.5.5"
+  },
+  "gates": [
+    {
+      "gate_id": "HITL_GATE_1",
+      "gate_name": "Data Integrity & Zero-Deletion Gate",
+      "reviewer_role": "Data Engineer (Zero-Deletion & Outlier Custodian)",
+      "checked_at": "2026-12-07T08:47:54.427+07:00",
+      "signed_at": "2026-12-07T08:47:54.427+07:00",
+      "assertions_verified": {
+        "zero_deletion_sum_eq_48480": true,
+        "clean_core_zero_nulls": true,
+        "canonical_3_sales_channels": true,
+        "pty05_valid_outliers_retained": true,
+        "unit_id_leading_whitespace_rescued": true
+      },
+      "evidence_metrics": {
+        "raw_rows": 48480,
+        "clean_rows": 47880,
+        "quarantine_rows": 120,
+        "duplicates_rows": 480,
+        "outliers_total_flagged": 399,
+        "outliers_pty05_qty_ge_20": 12,
+        "rescued_leading_space_units": 161
+      },
+      "warnings": [
+        "Quarantined 120 error rows with missing/invalid values preserved untouched (Zero-Deletion); preserved 98 PTY_05 corporate outliers."
+      ],
+      "human_decision": "APPROVED_VERIFIED_SANDBOX_CHECKSUM",
+      "status": "APPROVED"
+    },
+    {
+      "gate_id": "HITL_GATE_2",
+      "gate_name": "Pre-Join Anti-Fan-Out & Financial Reconciliation Gate",
+      "reviewer_role": "Analytics Architect (Join Integrity & Financial Control)",
+      "checked_at": "2026-12-07T08:48:06.216+07:00",
+      "signed_at": "2026-12-07T08:48:06.216+07:00",
+      "assertions_verified": {
+        "events_join_zero_row_fanout": true,
+        "events_join_zero_net_revenue_diff": true,
+        "completed_net_revenue_exact": true,
+        "targets_72_cells_exact_match": true,
+        "variance_decomposition_zero_error": true
+      },
+      "evidence_metrics": {
+        "pre_join_rows": 47880,
+        "post_join_rows": 47880,
+        "events_diff_net_rev": 0.0,
+        "completed_net_revenue_vnd": 3644528000.0,
+        "overall_target_achievement_pct": 96.89,
+        "max_variance_reconciliation_err": 0.0
+      },
+      "warnings": [],
+      "human_decision": "APPROVED_ZERO_FANOUT_RECONCILED",
+      "status": "APPROVED"
+    },
+    {
+      "gate_id": "HITL_GATE_3",
+      "gate_name": "Executive Release Gate (Statistical & Financial Governance)",
+      "reviewer_role": "Business Analytics & Finance Lead",
+      "checked_at": "2026-12-07T08:48:06.216+07:00",
+      "signed_at": "2026-12-07T08:48:06.217+07:00",
+      "assertions_verified": {
+        "correlation_vs_causation_guard_noted": true,
+        "voluntary_feedback_rate_disclosed": true,
+        "promo_dilution_escalation_verified": true,
+        "delta_q4_vs_q3_verified": true
+      },
+      "evidence_metrics": {
+        "feedback_completed_orders": 12600,
+        "feedback_coverage_pct_completed": 28.0,
+        "spearman_rho": -0.7533,
+        "pearson_r": -0.8042,
+        "q3_to_q4_delta_net_rev_vnd": -171463800.0,
+        "overall_promo_dilution_ratio_pct": 9.34
+      },
+      "warnings": [
+        "Correlation != Causation: Spearman rho = -0.7533 & Pearson r = -0.8042 require controlling confounders (channel mix, peak day_part, corporate PTY_05 batch wait times).",
+        "Voluntary Response Bias: only 12,600/45,000 (28.0%) COMPLETED orders have voluntary feedback in events.csv.",
+        "Financial Action Sign-off: Q4 Giao_Tan_Noi promo cap restructuring approved for controlled A/B experiment rather than abrupt removal."
+      ],
+      "human_decision": "APPROVED_WITH_STATISTICAL_CAVEATS",
+      "status": "APPROVED"
+    }
+  ],
+  "qa_summary": {
+    "tests_total": 8,
+    "tests_passed": 8,
+    "replay_run1_ms": 12.613,
+    "replay_run2_ms": 11.251
+  },
+  "log_artifacts": [
+    "output/logs/pipeline_console.log",
+    "output/logs/execution_transcript.jsonl",
+    "output/logs/hitl_gates_audit.json",
+    "output/HITL_Gates_Confirmation_Log.md"
+  ]
+}

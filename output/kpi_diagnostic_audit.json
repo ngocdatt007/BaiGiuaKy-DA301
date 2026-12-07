@@ -1,0 +1,20 @@
+{
+  "q3_net_rev": 1907995900.0,
+  "q4_net_rev": 1736532100.0,
+  "delta_net_rev": -171463800.0,
+  "q3_gp": 1268724900.0,
+  "q4_gp": 1138764100.0,
+  "delta_gp": -129960800.0,
+  "feedback_completed_count": 12600,
+  "feedback_rate_pct": 28.0,
+  "comment_tags_completed": {
+    "Hai long": 13515,
+    "Gia tot": 2089,
+    "Giao cham": 343
+  },
+  "score_extremes": {
+    "pct_ge_4_5": 27.86,
+    "pct_le_2_5": 2.0,
+    "pct_mid_3_0_to_4_0": 70.14
+  }
+}

@@ -1,0 +1,16 @@
+item_id,item_name,category,unit_price,unit_cost
+ITM_01,Ca Phe Sua Da Moc Sang,Ca Phe Truyen Thong,39000,11000
+ITM_02,Bac Xiu Da,Ca Phe Truyen Thong,42000,12000
+ITM_03,Ca Phe Den Da,Ca Phe Truyen Thong,35000,9000
+ITM_04,Cold Brew Cam Sa,Ca Phe Dac San,55000,17000
+ITM_05,Latte Hanh Nhan,Ca Phe May,59000,19000
+ITM_06,Caramel Macchiato,Ca Phe May,62000,20000
+ITM_07,Americano Da,Ca Phe May,45000,12000
+ITM_08,Tra Dao Cam Sa,Tra Trai Cay,52000,15000
+ITM_09,Tra Vai Hoa Hong,Tra Trai Cay,54000,16000
+ITM_10,Tra Oolong Sen Vang,Tra Sua,55000,16500
+ITM_11,Matcha Latte Kem Cheese,Tra Sua,65000,22000
+ITM_12,Banh Croissant Bo Toi,Banh Ngot,35000,14000
+ITM_13,Tiramisu Ca Phe,Banh Ngot,45000,18000
+ITM_14,Combo Sang Ca Phe + Croissant,Combo,69000,24000
+ITM_15,Combo Chieu Tra Trai Cay + Tiramisu,Combo,89000,32000

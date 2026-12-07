@@ -1,0 +1,14 @@
+Du_lieu/
+output/
+skills/
+*.bat
+*.url
+*.doc
+*.jpg
+BAI_GIUA_KY_DA301_TOAN_BO.html
+run_pipeline.py
+Task1_Agent_Architecture_and_Skills.md
+DA301_*
+BAO_CAO_*
+Sau
+__pycache__/

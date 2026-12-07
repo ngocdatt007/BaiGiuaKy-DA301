@@ -1,0 +1,5 @@
+context_id,day_part,weather,promo_campaign
+CTX_01,Sang (07:00-10:30),Nang dep,Thuong nien
+CTX_02,Trua (10:30-14:00),Nang nong,Freeship Trua
+CTX_03,Chieu (14:00-17:30),Mua rao,Flash Sale App
+CTX_04,Toi (17:30-22:00),Mat me,Combo Toi

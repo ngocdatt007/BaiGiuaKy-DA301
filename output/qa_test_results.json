@@ -1,0 +1,126 @@
+{
+  "Test_1_Standardization": {
+    "status": "PASS",
+    "channels": [
+      "Giao_Tan_Noi",
+      "Mang_Di",
+      "Tai_Quan"
+    ],
+    "units_count": 12,
+    "valid_timestamps": 47880
+  },
+  "Test_2_Duplicates": {
+    "status": "PASS",
+    "duplicates_count": 480,
+    "clean_unique_record_id": true,
+    "clean_count": 47880
+  },
+  "Test_3_Quarantine": {
+    "status": "PASS",
+    "quarantine_count": 120,
+    "zero_deletion_sum": 48480,
+    "reasons": {
+      "UNKNOWN_ITEM_ID": 30,
+      "MISSING_OR_INVALID_ORDER_TIMESTAMP": 30,
+      "INVALID_QUANTITY_LE_ZERO": 30,
+      "MISSING_OR_INVALID_UNIT_PRICE": 30
+    }
+  },
+  "Test_4_Valid_Outliers_PTY05": {
+    "status": "PASS",
+    "raw_pty05_qty_ge_20": 15,
+    "retained_clean_pty05_qty_ge_20": 12,
+    "quarantined_corrupt_pty05_qty_ge_20": 3,
+    "quarantined_details": [
+      {
+        "record_id": "MS_REC_001251",
+        "item_id": "ITM_999",
+        "unit_price": 89000.0,
+        "quantity": 39,
+        "reason": "UNKNOWN_ITEM_ID"
+      },
+      {
+        "record_id": "MS_REC_000451",
+        "item_id": "ITM_999",
+        "unit_price": 59000.0,
+        "quantity": 38,
+        "reason": "UNKNOWN_ITEM_ID"
+      },
+      {
+        "record_id": "MS_REC_025101",
+        "item_id": "ITM_03",
+        "unit_price": NaN,
+        "quantity": 27,
+        "reason": "MISSING_OR_INVALID_UNIT_PRICE"
+      }
+    ],
+    "clean_pty05_all_outliers_flagged": 98,
+    "total_clean_outliers_flagged": 399
+  },
+  "Test_5_Anti_FanOut_Joins": {
+    "status": "PASS",
+    "pre_join_rows": 47880,
+    "post_join_rows": 47880,
+    "net_rev_pre_and_post": 3878175300.0,
+    "net_rev_diff": 0.0,
+    "target_join_rows": 72
+  },
+  "Test_6_Independent_KPI_Verification": {
+    "status": "PASS",
+    "ind_completed_orders": 45000,
+    "ind_net_revenue": 3644528000.0,
+    "ind_gross_margin_pct": 66.0576,
+    "ind_aov": 80989.5111,
+    "diff_vs_module": {
+      "net_rev": 0.0,
+      "gm_pct_rounded": 0.0,
+      "aov_rounded": 0.0
+    }
+  },
+  "Test_7_Idempotency_Replay_Batch": {
+    "status": "PASS",
+    "initial_clean_rows": 47880,
+    "run1": {
+      "incoming_rows": 150,
+      "skipped_duplicate_rows": 100,
+      "added_clean_rows": 50,
+      "added_quarantine_rows": 0,
+      "resulting_clean_rows": 47930,
+      "resulting_net_rev_completed": 3649369700.0,
+      "elapsed_ms": 12.613
+    },
+    "run2": {
+      "incoming_rows": 150,
+      "skipped_duplicate_rows": 150,
+      "added_clean_rows": 0,
+      "added_quarantine_rows": 0,
+      "resulting_clean_rows": 47930,
+      "resulting_net_rev_completed": 3649369700.0,
+      "elapsed_ms": 11.251
+    },
+    "revenue_diff_run2_vs_run1": 0.0
+  },
+  "Test_8_Missing_Column_And_Rollback": {
+    "status": "PASS",
+    "exception_type": "MissingRequiredColumnError",
+    "exception_message": "Thieu cot bat buoc: ['net_revenue']",
+    "rolled_back": true,
+    "rows_preserved": 47930,
+    "net_revenue_preserved": 3883017000.0
+  },
+  "Bugs_Detected_And_Fixed": {
+    "Bug_1_Events_FanOut": {
+      "before_rows": 51227,
+      "after_rows": 47880,
+      "extra_fanout_rows": 3347,
+      "before_completed_net_rev": 3918999400.0,
+      "after_completed_net_rev": 3644528000.0,
+      "rev_inflation_vnd": 274471400.0
+    },
+    "Bug_2_Unstripped_UnitID_Whitespace": {
+      "before_unknown_unit_quarantined": 160,
+      "after_unknown_unit_quarantined": 0,
+      "valid_rows_rescued": 160
+    }
+  }
+}

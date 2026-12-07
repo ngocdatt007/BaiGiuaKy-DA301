@@ -1,0 +1,32 @@
+{
+  "descriptive_net_revenue_completed": {
+    "count": 45000,
+    "mean": 80989.51111111112,
+    "median": 63000.0,
+    "std_ddof1": 56865.76408513287,
+    "min": 24500.0,
+    "max": 2643300.0,
+    "p25": 45000.0,
+    "p75": 104500.0,
+    "iqr": 59500.0,
+    "p95": 178000.0,
+    "p99": 253650.0,
+    "skewness": 9.523632075971296,
+    "cv_pct": 70.21373916817154
+  },
+  "correlation_wait_vs_score": {
+    "n_pairs": 12600,
+    "wait_mean": 13.301968253968253,
+    "wait_std_ddof1": 8.006973561844271,
+    "wait_median": 10.5,
+    "wait_skew": 0.9439959071229727,
+    "score_mean": 4.0264404761904755,
+    "score_std_ddof1": 0.6370725904194112,
+    "score_median": 4.1,
+    "pearson_r": -0.8041889947996078,
+    "pearson_p": 0.0,
+    "spearman_rho": -0.7533210508591698,
+    "spearman_p": 0.0
+  },
+  "completed_outliers_count": 381
+}
