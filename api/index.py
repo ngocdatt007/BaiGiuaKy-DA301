@@ -125,7 +125,11 @@ def _format_console_log(run_id: str, logs: list[dict[str, Any]], hitl_trace: dic
 
 
 def _corr_with_p(x: pd.Series, y: pd.Series, method: str = "pearson") -> tuple[float, float]:
-    r = float(x.corr(y, method=method))
+    if method == "spearman":
+        # Pure Pandas/NumPy Spearman via average-rank Pearson (avoids scipy dependency on slim serverless bundles)
+        r = float(x.rank(method="average").corr(y.rank(method="average"), method="pearson"))
+    else:
+        r = float(x.corr(y, method=method))
     n = len(x)
     if n < 3 or math.isnan(r):
         return 0.0, 1.0
