@@ -17,6 +17,7 @@ import uuid
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
+from urllib.parse import parse_qsl, urlencode
 
 import numpy as np
 import pandas as pd
@@ -41,6 +42,7 @@ app = FastAPI(
     title="Moc Sang Data Analytics Agent API",
     version="1.0.0",
     description="DA301 De 02 End-to-End Diagnostic Analytics & QA Agent for Chuoi Ca Phe Moc Sang",
+    redirect_slashes=False,
 )
 
 app.add_middleware(
@@ -49,6 +51,43 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+class VercelPathRewriteMiddleware:
+    """Restore /api/... route path when Vercel rewrites /api/:path* -> /api/index.py."""
+
+    def __init__(self, app_asgi: Any) -> None:
+        self.app_asgi = app_asgi
+
+    async def __call__(self, scope: dict[str, Any], receive: Any, send: Any) -> None:
+        if scope.get("type") == "http":
+            path = scope.get("path", "/")
+            qs = scope.get("query_string", b"").decode("latin-1")
+            params = parse_qsl(qs, keep_blank_values=True)
+            vpath = next((v for k, v in params if k == "__vpath"), None)
+
+            new_path: str | None = None
+            if vpath is not None:
+                cleaned = vpath.lstrip("/")
+                new_path = "/api/" + cleaned if cleaned else "/api/health"
+                filtered_params = [(k, v) for k, v in params if k != "__vpath"]
+                scope = dict(scope)
+                scope["query_string"] = urlencode(filtered_params).encode("latin-1")
+            elif path != "/" and not path.startswith("/api/"):
+                new_path = "/api/" + path.lstrip("/")
+
+            target_path = new_path if new_path is not None else path
+            if len(target_path) > 1 and target_path.endswith("/"):
+                target_path = target_path.rstrip("/")
+            if target_path != path:
+                scope = dict(scope)
+                scope["path"] = target_path
+                scope["raw_path"] = target_path.encode("latin-1")
+
+        await self.app_asgi(scope, receive, send)
+
+
+app.add_middleware(VercelPathRewriteMiddleware)
 
 
 class MissingRequiredColumnError(ValueError):
