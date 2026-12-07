@@ -1,0 +1,3 @@
+data/secret.local.json
+data/runtime-db.json
+.env
