@@ -1,0 +1,374 @@
+[2026-12-07T08:47:51.846+07:00] [ORCHESTRATOR] [PIPELINE_START] DA301 De 02 Pipeline Started | run_id=DA301_20261207_084751_a364cd | mode=VERIFIED_AUDIT_SIGNOFF | env={"python": "3.12.8", "platform": "Windows-11-10.0.26300-SP0", "pandas": "3.1.1", "numpy": "2.5.5"}
+[2026-12-07T08:47:51.847+07:00] [SKILL_1_DATA_PREP] [STAGE_START] Starting subprocess: C:\Users\dangn\OneDrive\AGENT-QT1\.python312\python.exe skills/skill_1_data_prep/run_skill_1_data_prep.py
+[2026-12-07T08:47:52.731+07:00] [SKILL_1_DATA_PREP] [STDOUT] ==========================================================================================
+[2026-12-07T08:47:52.734+07:00] [SKILL_1_DATA_PREP] [STDOUT] SKILL 1 (TASK 2): DATA PREP, ZERO-DELETION & ANTI-FAN-OUT JOIN
+[2026-12-07T08:47:52.734+07:00] [SKILL_1_DATA_PREP] [STDOUT] ==========================================================================================
+[2026-12-07T08:47:52.880+07:00] [SKILL_1_DATA_PREP] [STDOUT] [Gate 1A Pre-check] Raw inputs loaded: 48,480 rows x 16 required cols (EXACT 48,480)
+[2026-12-07T08:47:53.940+07:00] [SKILL_1_DATA_PREP] [STDOUT] [HITL GATE 1 PASSED] 48,480 == 47,880 (clean_raw) + 120 (quarantine) + 480 (duplicates)
+[2026-12-07T08:47:54.032+07:00] [SKILL_1_DATA_PREP] [STDOUT] [HITL GATE 2 PASSED] Post-join rows=47,880 (Diff=0), Net Revenue Pre=3,878,175,300.00 == Post=3,878,175,300.00 (Diff=0.00e+00)
+[2026-12-07T08:47:54.373+07:00] [SKILL_1_DATA_PREP] [STDOUT] --- TONG KET AUDIT ---
+[2026-12-07T08:47:54.373+07:00] [SKILL_1_DATA_PREP] [STDOUT]   raw_total_rows: 48480
+[2026-12-07T08:47:54.373+07:00] [SKILL_1_DATA_PREP] [STDOUT]   clean_rows: 47880
+[2026-12-07T08:47:54.373+07:00] [SKILL_1_DATA_PREP] [STDOUT]   quarantine_rows: 120
+[2026-12-07T08:47:54.373+07:00] [SKILL_1_DATA_PREP] [STDOUT]   duplicates_rows: 480
+[2026-12-07T08:47:54.373+07:00] [SKILL_1_DATA_PREP] [STDOUT]   zero_deletion_sum: 48480
+[2026-12-07T08:47:54.373+07:00] [SKILL_1_DATA_PREP] [STDOUT]   quarantine_by_reason: {'UNKNOWN_ITEM_ID': 30, 'MISSING_OR_INVALID_ORDER_TIMESTAMP': 30, 'INVALID_QUANTITY_LE_ZERO': 30, 'MISSING_OR_INVALID_UNIT_PRICE': 30}
+[2026-12-07T08:47:54.374+07:00] [SKILL_1_DATA_PREP] [STDOUT]   quarantine_by_source: {'source_A.csv': 60, 'source_B.csv': 60}
+[2026-12-07T08:47:54.374+07:00] [SKILL_1_DATA_PREP] [STDOUT]   duplicates_by_source: {'source_A.csv': 240, 'source_B.csv': 240}
+[2026-12-07T08:47:54.374+07:00] [SKILL_1_DATA_PREP] [STDOUT]   outliers_total_flagged: 399
+[2026-12-07T08:47:54.374+07:00] [SKILL_1_DATA_PREP] [STDOUT]   outliers_pty05_corporate: 98
+[2026-12-07T08:47:54.374+07:00] [SKILL_1_DATA_PREP] [STDOUT]   outliers_qty_ge_20: 12
+[2026-12-07T08:47:54.374+07:00] [SKILL_1_DATA_PREP] [STDOUT]   outliers_wait_ge_35: 399
+[2026-12-07T08:47:54.374+07:00] [SKILL_1_DATA_PREP] [STDOUT]   order_status_counts: {'COMPLETED': 45000, 'CANCELLED': 2880}
+[2026-12-07T08:47:54.374+07:00] [SKILL_1_DATA_PREP] [STDOUT]   clean_rows_with_feedback: 12600
+[2026-12-07T08:47:54.374+07:00] [SKILL_1_DATA_PREP] [STDOUT]   clean_feedback_pct: 26.32
+[2026-12-07T08:47:54.374+07:00] [SKILL_1_DATA_PREP] [STDOUT]   pre_join_net_revenue: 3878175300.0
+[2026-12-07T08:47:54.374+07:00] [SKILL_1_DATA_PREP] [STDOUT]   post_join_net_revenue: 3878175300.0
+[2026-12-07T08:47:54.374+07:00] [SKILL_1_DATA_PREP] [STDOUT]   diff_net_revenue: 0.0
+[2026-12-07T08:47:54.374+07:00] [SKILL_1_DATA_PREP] [STDOUT]   completed_rows: 45000
+[2026-12-07T08:47:54.374+07:00] [SKILL_1_DATA_PREP] [STDOUT]   completed_net_revenue: 3644528000.0
+[2026-12-07T08:47:54.374+07:00] [SKILL_1_DATA_PREP] [STDOUT] Output columns (34): ['record_id', 'order_timestamp', 'unit_id', 'item_id', 'party_id', 'context_id', 'sales_channel', 'quantity', 'unit_price', 'discount_pct', 'gross_revenue', 'discount_amount', 'net_revenue', 'cogs', 'wait_minutes', 'order_status', 'source_file', 'source_row', 'is_outlier', 'unit_name', 'region', 'city', 'store_tier', 'item_name', 'category', 'master_unit_price', 'unit_cost', 'segment_name', 'loyalty_tier', 'day_part', 'weather', 'promo_campaign', 'event_score_mean', 'feedback_count']
+[2026-12-07T08:47:54.426+07:00] [SKILL_1_DATA_PREP] [STAGE_END] Completed skills/skill_1_data_prep/run_skill_1_data_prep.py in 2578.56 ms (exit_code=0)
+[2026-12-07T08:47:54.427+07:00] [HITL_GATE_1] [HITL_CHECK] Data Integrity & Zero-Deletion Gate assertions PASSED (5/5 checks). Metrics={"raw_rows": 48480, "clean_rows": 47880, "quarantine_rows": 120, "duplicates_rows": 480, "outliers_total_flagged": 399, "outliers_pty05_qty_ge_20": 12, "rescued_leading_space_units": 161}
+[2026-12-07T08:47:54.427+07:00] [HITL_GATE_1] [HITL_WARNING] ADVISORY WARNING: Quarantined 120 error rows with missing/invalid values preserved untouched (Zero-Deletion); preserved 98 PTY_05 corporate outliers.
+[2026-12-07T08:47:54.427+07:00] [HITL_GATE_1] [HITL_SIGNOFF] SIGN-OFF RECORDED: decision=APPROVED_VERIFIED_SANDBOX_CHECKSUM | reviewer_role=Data Engineer (Zero-Deletion & Outlier Custodian) | signed_at=2026-12-07T08:47:54.427+07:00
+[2026-12-07T08:47:54.427+07:00] [SKILL_2_EDA_HYPOTHESIS] [STAGE_START] Starting subprocess: C:\Users\dangn\OneDrive\AGENT-QT1\.python312\python.exe skills/skill_2_eda_hypothesis/run_skill_2_eda.py
+[2026-12-07T08:48:03.091+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT] ==========================================================================================
+[2026-12-07T08:48:03.091+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT] SKILL 2 (TASK 3): EDA TREN TAP COMPLETED (ddof=1), TUONG QUAN & NGOAI LAI
+[2026-12-07T08:48:03.091+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT] ==========================================================================================
+[2026-12-07T08:48:03.104+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT] 1. Thong ke mo ta net_revenue (COMPLETED, ddof=1):
+[2026-12-07T08:48:03.104+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT] {
+[2026-12-07T08:48:03.104+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT]   "count": 45000,
+[2026-12-07T08:48:03.105+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT]   "mean": 80989.51111111112,
+[2026-12-07T08:48:03.105+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT]   "median": 63000.0,
+[2026-12-07T08:48:03.105+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT]   "std_ddof1": 56865.76408513287,
+[2026-12-07T08:48:03.105+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT]   "min": 24500.0,
+[2026-12-07T08:48:03.105+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT]   "max": 2643300.0,
+[2026-12-07T08:48:03.105+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT]   "p25": 45000.0,
+[2026-12-07T08:48:03.105+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT]   "p75": 104500.0,
+[2026-12-07T08:48:03.105+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT]   "iqr": 59500.0,
+[2026-12-07T08:48:03.105+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT]   "p95": 178000.0,
+[2026-12-07T08:48:03.105+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT]   "p99": 253650.0,
+[2026-12-07T08:48:03.105+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT]   "skewness": 9.523632075971296,
+[2026-12-07T08:48:03.105+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT]   "cv_pct": 70.21373916817154
+[2026-12-07T08:48:03.105+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT] }
+[2026-12-07T08:48:03.105+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT] So sanh PTY_05 vs Con lai:
+[2026-12-07T08:48:03.107+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT]           count      mean   median  std_ddof1        max
+[2026-12-07T08:48:03.107+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT] party_id                                                
+[2026-12-07T08:48:03.107+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT] False     36011  80532.17  63000.0   49278.42   356000.0
+[2026-12-07T08:48:03.107+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT] True       8989  82821.68  63000.0   80352.26  2643300.0
+[2026-12-07T08:48:03.118+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT] 2a. Xu huong thang x kenh (trieu VND):
+[2026-12-07T08:48:03.118+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT]   month sales_channel  orders  net_rev_mil  gp_mil  gm_pct
+[2026-12-07T08:48:03.118+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT] 2025-07  Giao_Tan_Noi    2292       183.37  119.03   64.91
+[2026-12-07T08:48:03.119+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT] 2025-07       Mang_Di    1649       143.36   96.19   67.09
+[2026-12-07T08:48:03.119+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT] 2025-07      Tai_Quan    3675       315.25  212.05   67.26
+[2026-12-07T08:48:03.119+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT] 2025-08  Giao_Tan_Noi    2249       181.21  117.45   64.82
+[2026-12-07T08:48:03.119+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT] 2025-08       Mang_Di    1676       145.12   97.45   67.15
+[2026-12-07T08:48:03.119+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT] 2025-08      Tai_Quan    3650       315.27  211.63   67.13
+[2026-12-07T08:48:03.119+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT] 2025-09  Giao_Tan_Noi    2150       174.22  112.96   64.84
+[2026-12-07T08:48:03.119+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT] 2025-09       Mang_Di    1682       143.48   96.37   67.17
+[2026-12-07T08:48:03.119+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT] 2025-09      Tai_Quan    3496       306.71  205.60   67.03
+[2026-12-07T08:48:03.119+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT] 2025-10  Giao_Tan_Noi    3201       206.64  129.33   62.59
+[2026-12-07T08:48:03.119+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT] 2025-10       Mang_Di    1578       142.43   95.40   66.98
+[2026-12-07T08:48:03.119+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT] 2025-10      Tai_Quan    2899       252.41  169.70   67.23
+[2026-12-07T08:48:03.119+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT] 2025-11  Giao_Tan_Noi    3092       193.93  121.49   62.65
+[2026-12-07T08:48:03.119+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT] 2025-11       Mang_Di    1466       131.78   87.99   66.77
+[2026-12-07T08:48:03.119+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT] 2025-11      Tai_Quan    2750       238.22  160.12   67.21
+[2026-12-07T08:48:03.119+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT] 2025-12  Giao_Tan_Noi    3153       196.37  123.05   62.66
+[2026-12-07T08:48:03.119+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT] 2025-12       Mang_Di    1494       127.47   85.37   66.97
+[2026-12-07T08:48:03.119+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT] 2025-12      Tai_Quan    2848       247.28  166.32   67.26
+[2026-12-07T08:48:03.126+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT] 2b. So sanh 3 Kenh (COMPLETED):
+[2026-12-07T08:48:03.127+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT] sales_channel  orders      net_rev  gross_rev    disc_amt           gp  disc_pct_mean  wait_mean  wait_std      aov  gm_pct
+[2026-12-07T08:48:03.127+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT]  Giao_Tan_Noi   16137 1135749750.0 1328303000 192553250.0  723309250.0          14.88      21.93      6.53 70381.72   63.69
+[2026-12-07T08:48:03.127+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT]       Mang_Di    9545  833638900.0  854063000  20424100.0  558772900.0           2.27       7.01      2.55 87337.76   67.03
+[2026-12-07T08:48:03.127+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT]      Tai_Quan   19318 1675139350.0 1710062000  34922650.0 1125406850.0           2.00       9.02      3.02 86713.91   67.18
+[2026-12-07T08:48:03.137+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT] 2c. So sanh Q3 vs Q4 theo Kenh (minh chung H1 & H2):
+[2026-12-07T08:48:03.137+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT] quarter sales_channel  orders  gross_rev    disc_amt     net_rev      cogs          gp  disc_pct_mean  wait_mean      aov  gm_pct  promo_dilution_pct
+[2026-12-07T08:48:03.137+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT]      Q3  Giao_Tan_Noi    6691  589248000  50446150.0 538801850.0 189363500 349438350.0           8.68      18.98 80526.36   64.85               12.62
+[2026-12-07T08:48:03.137+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT]      Q3       Mang_Di    5007  442017000  10055800.0 431961200.0 141950000 290011200.0           2.25       6.96 86271.46   67.14                3.35
+[2026-12-07T08:48:03.137+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT]      Q3      Tai_Quan   10821  956604000  19371150.0 937232850.0 307957500 629275350.0           1.99       9.03 86612.41   67.14                2.99
+[2026-12-07T08:48:03.137+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT]      Q4  Giao_Tan_Noi    9446  739055000 142107100.0 596947900.0 223077000 373870900.0          19.27      24.03 63195.84   62.63               27.54
+[2026-12-07T08:48:03.137+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT]      Q4       Mang_Di    4538  412046000  10368300.0 401677700.0 132916000 268761700.0           2.29       7.07 88514.26   66.91                3.71
+[2026-12-07T08:48:03.137+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT]      Q4      Tai_Quan    8497  753458000  15551500.0 737906500.0 241775000 496131500.0           2.01       9.01 86843.18   67.24                3.04
+[2026-12-07T08:48:03.147+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT] 2d. Dich chuyen co cau mon Q3 vs Q4 (minh chung H2):
+[2026-12-07T08:48:03.148+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT] quarter            category  orders   qty  avg_unit_price     net_rev          gp  order_share_pct  gm_pct
+[2026-12-07T08:48:03.148+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT]      Q3           Banh Ngot    2933  4975        39964.20 190706500.0 111160500.0            13.02   58.29
+[2026-12-07T08:48:03.148+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT]      Q3      Ca Phe Dac San    1555  2524        55000.00 133320000.0  90412000.0             6.91   67.82
+[2026-12-07T08:48:03.148+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT]      Q3          Ca Phe May    4462  7389        55383.68 392825600.0 267029600.0            19.81   67.98
+[2026-12-07T08:48:03.148+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT]      Q3 Ca Phe Truyen Thong    4667  7657        38629.96 284008650.0 202437650.0            20.72   71.28
+[2026-12-07T08:48:03.148+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT]      Q3               Combo    3029  4989        79188.18 380060100.0 239740100.0            13.45   63.08
+[2026-12-07T08:48:03.148+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT]      Q3             Tra Sua    2921  4871        60172.89 281400250.0 187218250.0            12.97   66.53
+[2026-12-07T08:48:03.148+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT]      Q3        Tra Trai Cay    2952  4841        52968.83 245674800.0 170726800.0            13.11   69.49
+[2026-12-07T08:48:03.148+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT]      Q4           Banh Ngot    2350  3890        39740.43 144940250.0  82928250.0            10.45   57.22
+[2026-12-07T08:48:03.148+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT]      Q4      Ca Phe Dac San    1350  2278        55000.00 115252500.0  76526500.0             6.01   66.40
+[2026-12-07T08:48:03.148+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT]      Q4          Ca Phe May    4063  6813        54464.19 340855250.0 228017250.0            18.07   66.90
+[2026-12-07T08:48:03.148+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT]      Q4 Ca Phe Truyen Thong    6950 11475        38695.83 387873500.0 265140500.0            30.91   68.36
+[2026-12-07T08:48:03.148+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT]      Q4               Combo    2256  3753        78627.66 277854650.0 173222650.0            10.04   62.34
+[2026-12-07T08:48:03.148+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT]      Q4             Tra Sua    2491  4154        59628.66 228852250.0 149751250.0            11.08   65.44
+[2026-12-07T08:48:03.148+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT]      Q4        Tra Trai Cay    3021  5034        52880.50 240903700.0 163177700.0            13.44   67.74
+[2026-12-07T08:48:03.154+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT] 3. Phan tich tuong quan wait_minutes vs event_score_mean:
+[2026-12-07T08:48:03.154+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT] {
+[2026-12-07T08:48:03.154+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT]   "n_pairs": 12600,
+[2026-12-07T08:48:03.154+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT]   "wait_mean": 13.301968253968253,
+[2026-12-07T08:48:03.154+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT]   "wait_std_ddof1": 8.006973561844271,
+[2026-12-07T08:48:03.154+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT]   "wait_median": 10.5,
+[2026-12-07T08:48:03.154+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT]   "wait_skew": 0.9439959071229727,
+[2026-12-07T08:48:03.154+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT]   "score_mean": 4.0264404761904755,
+[2026-12-07T08:48:03.154+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT]   "score_std_ddof1": 0.6370725904194112,
+[2026-12-07T08:48:03.154+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT]   "score_median": 4.1,
+[2026-12-07T08:48:03.154+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT]   "pearson_r": -0.8041889947996078,
+[2026-12-07T08:48:03.154+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT]   "pearson_p": 0.0,
+[2026-12-07T08:48:03.154+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT]   "spearman_rho": -0.7533210508591698,
+[2026-12-07T08:48:03.154+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT]   "spearman_p": 0.0
+[2026-12-07T08:48:03.154+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT] }
+[2026-12-07T08:48:03.154+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT] Tuong quan phan tang theo Kenh:
+[2026-12-07T08:48:03.158+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT]   * Giao_Tan_Noi: n=4521, wait_mean=22.12, score_mean=3.47, Pearson r=-0.7289, Spearman rho=-0.7131
+[2026-12-07T08:48:03.159+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT]   * Mang_Di: n=2649, wait_mean=7.04, score_mean=4.42, Pearson r=-0.4354, Spearman rho=-0.4126
+[2026-12-07T08:48:03.160+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT]   * Tai_Quan: n=5430, wait_mean=9.02, score_mean=4.30, Pearson r=-0.4537, Spearman rho=-0.4416
+[2026-12-07T08:48:03.162+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT] 4. Kiem tra ngoai lai hop le (is_outlier == True trong COMPLETED): 381 don
+[2026-12-07T08:48:03.162+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT] Top don so luong lon (PTY_05):
+[2026-12-07T08:48:03.163+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT]     record_id     order_timestamp   unit_id party_id          segment_name sales_channel               item_name  quantity  unit_price  wait_minutes  net_revenue  event_score_mean
+[2026-12-07T08:48:03.163+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT] MS_REC_018501 2025-09-26 11:03:00  MS_DN_01   PTY_05 Doanh Nghiep Dat Nhom  Giao_Tan_Noi          Tra Dao Cam Sa        45     52000.0          37.4    2106000.0               2.3
+[2026-12-07T08:48:03.163+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT] MS_REC_035601 2025-10-21 19:00:00 MS_HCM_04   PTY_05 Doanh Nghiep Dat Nhom       Mang_Di         Tiramisu Ca Phe        43     45000.0          40.3    1741500.0               NaN
+[2026-12-07T08:48:03.163+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT] MS_REC_031201 2025-11-30 16:38:00 MS_HCM_04   PTY_05 Doanh Nghiep Dat Nhom      Tai_Quan Matcha Latte Kem Cheese        39     65000.0          43.5    2281500.0               NaN
+[2026-12-07T08:48:03.163+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT] Top don thoi gian cho cao nhat:
+[2026-12-07T08:48:03.164+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT]     record_id     order_timestamp   unit_id party_id          segment_name sales_channel              item_name  quantity  unit_price  wait_minutes  net_revenue  event_score_mean
+[2026-12-07T08:48:03.164+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT] MS_REC_036879 2025-11-03 11:56:00 MS_HCM_02   PTY_04        Khach Gia Dinh  Giao_Tan_Noi Ca Phe Sua Da Moc Sang         1     39000.0          46.4      33150.0               NaN
+[2026-12-07T08:48:03.164+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT] MS_REC_032563 2025-11-02 10:19:00 MS_HCM_01   PTY_05 Doanh Nghiep Dat Nhom  Giao_Tan_Noi        Latte Hanh Nhan         1     59000.0          45.4      44250.0               NaN
+[2026-12-07T08:48:03.164+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT] MS_REC_008901 2025-08-18 17:25:00  MS_HN_03   PTY_05 Doanh Nghiep Dat Nhom      Tai_Quan             Bac Xiu Da        27     42000.0          45.3    1020600.0               NaN
+[2026-12-07T08:48:04.707+07:00] [SKILL_2_EDA_HYPOTHESIS] [STDOUT] Da tao du 4 bieu do PNG 300 DPI tai output/charts/.
+[2026-12-07T08:48:04.881+07:00] [SKILL_2_EDA_HYPOTHESIS] [STAGE_END] Completed skills/skill_2_eda_hypothesis/run_skill_2_eda.py in 10453.30 ms (exit_code=0)
+[2026-12-07T08:48:04.882+07:00] [SKILL_2_EDA_HYPOTHESIS] [ARTIFACT_CHECK] Verified EDA outputs & 4 PNG charts: COMPLETED n=45,000, Spearman rho=-0.7533
+[2026-12-07T08:48:04.883+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STAGE_START] Starting subprocess: C:\Users\dangn\OneDrive\AGENT-QT1\.python312\python.exe skills/skill_3_kpi_diagnostic/run_skill_3_kpi.py
+[2026-12-07T08:48:05.764+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT] ===============================================================================================
+[2026-12-07T08:48:05.764+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT] SKILL 3 (TASK 4): TINH 06 KPI, DOI CHIEU TARGETS (GATE 2) & PHAN RA Q3 vs Q4
+[2026-12-07T08:48:05.764+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT] ===============================================================================================
+[2026-12-07T08:48:05.925+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT] [HITL GATE 2 PASSED - targets.csv] (month, unit_id) cells=72 | Actual NetRev=3,644,528,000.00 == 3,644,528,000.00 | Target=3,761,409,000.00 == 3,761,409,000.00
+[2026-12-07T08:48:06.023+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT] --- 1. BANG TONG HOP 06 KPI (Overall, Quarter, Channel, Quarter x Channel) ---
+[2026-12-07T08:48:06.026+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT]        Scope_Type           Scope_Value  Completed_Orders  Net_Revenue_VND  Gross_Profit_VND  Gross_Margin_Pct  AOV_VND  Target_Revenue_VND  Target_Achievement_Pct  Promo_Dilution_Ratio_Pct Promo_Dilution_Flag
+[2026-12-07T08:48:06.026+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT]           Overall           ALL_2025_H2             45000     3644528000.0      2407489000.0             66.06 80989.51        3761409000.0                   96.89                      9.34                  OK
+[2026-12-07T08:48:06.026+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT]           Quarter               Q3_2025             22519     1907995900.0      1268724900.0             66.50 84728.27        1979609000.0                   96.38                      5.92                  OK
+[2026-12-07T08:48:06.026+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT]           Quarter               Q4_2025             22481     1736532100.0      1138764100.0             65.58 77244.43        1781800000.0                   97.46                     12.86                  OK
+[2026-12-07T08:48:06.026+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT]           Channel              Tai_Quan             19318     1675139350.0      1125406850.0             67.18 86713.91                 NaN                     NaN                      3.01                  OK
+[2026-12-07T08:48:06.026+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT]           Channel               Mang_Di              9545      833638900.0       558772900.0             67.03 87337.76                 NaN                     NaN                      3.53                  OK
+[2026-12-07T08:48:06.026+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT]           Channel          Giao_Tan_Noi             16137     1135749750.0       723309250.0             63.69 70381.72                 NaN                     NaN                     21.02                  OK
+[2026-12-07T08:48:06.026+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT] Quarter_x_Channel     Q3_2025__Tai_Quan             10821      937232850.0       629275350.0             67.14 86612.41                 NaN                     NaN                      2.99                  OK
+[2026-12-07T08:48:06.026+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT] Quarter_x_Channel      Q3_2025__Mang_Di              5007      431961200.0       290011200.0             67.14 86271.46                 NaN                     NaN                      3.35                  OK
+[2026-12-07T08:48:06.026+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT] Quarter_x_Channel Q3_2025__Giao_Tan_Noi              6691      538801850.0       349438350.0             64.85 80526.36                 NaN                     NaN                     12.62                  OK
+[2026-12-07T08:48:06.026+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT] Quarter_x_Channel     Q4_2025__Tai_Quan              8497      737906500.0       496131500.0             67.24 86843.18                 NaN                     NaN                      3.04                  OK
+[2026-12-07T08:48:06.026+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT] Quarter_x_Channel      Q4_2025__Mang_Di              4538      401677700.0       268761700.0             66.91 88514.26                 NaN                     NaN                      3.71                  OK
+[2026-12-07T08:48:06.026+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT] Quarter_x_Channel Q4_2025__Giao_Tan_Noi              9446      596947900.0       373870900.0             62.63 63195.84                 NaN                     NaN                     27.54                  OK
+[2026-12-07T08:48:06.026+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT] --- 1b. Target Achievement theo Thang & Vung ---
+[2026-12-07T08:48:06.027+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT] Scope_Type Scope_Value  Completed_Orders  Net_Revenue_VND  Target_Revenue_VND  Target_Achievement_Pct  Gross_Margin_Pct  Promo_Dilution_Ratio_Pct
+[2026-12-07T08:48:06.027+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT]     Region    Mien Bac             15021     1206934950.0        1255186000.0                   96.16             66.04                      9.48
+[2026-12-07T08:48:06.027+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT]     Region    Mien Nam             18787     1535761850.0        1587268000.0                   96.76             66.02                      9.29
+[2026-12-07T08:48:06.027+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT]     Region  Mien Trung             11192      901831200.0         918955000.0                   98.14             66.14                      9.21
+[2026-12-07T08:48:06.027+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT]      Month     2025-07              7616      641986350.0         669801000.0                   95.85             66.55                      5.90
+[2026-12-07T08:48:06.027+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT]      Month     2025-08              7575      641598500.0         654018000.0                   98.10             66.48                      5.92
+[2026-12-07T08:48:06.027+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT]      Month     2025-09              7328      624411050.0         655790000.0                   95.22             66.45                      5.95
+[2026-12-07T08:48:06.027+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT]      Month     2025-10              7678      601477650.0         618537000.0                   97.24             65.58                     12.82
+[2026-12-07T08:48:06.027+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT]      Month     2025-11              7308      563928300.0         579177000.0                   97.37             65.54                     12.86
+[2026-12-07T08:48:06.027+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT]      Month     2025-12              7495      571126150.0         584086000.0                   97.78             65.61                     12.90
+[2026-12-07T08:48:06.115+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT] --- 2. PHAN RA BIEN DONG Q3 -> Q4 THEO 3 CHIEU (Sai so = 0.00 VND) ---
+[2026-12-07T08:48:06.116+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT] Dimension             Segment  Q3_Orders  Q4_Orders  Q3_Net_Revenue_VND  Q4_Net_Revenue_VND  Delta_Net_Revenue_VND  Delta_Net_Revenue_Pct  Contribution_to_Total_Rev_Delta_Pct  Delta_Gross_Profit_VND  GM_Change_pp  Reconciliation_Error_VND
+[2026-12-07T08:48:06.116+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT]   Channel            Tai_Quan      10821       8497         937232850.0         737906500.0           -199326350.0                 -21.27                               116.25            -133143850.0          0.09                       0.0
+[2026-12-07T08:48:06.116+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT]   Channel             Mang_Di       5007       4538         431961200.0         401677700.0            -30283500.0                  -7.01                                17.66             -21249500.0         -0.23                       0.0
+[2026-12-07T08:48:06.116+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT]   Channel        Giao_Tan_Noi       6691       9446         538801850.0         596947900.0             58146050.0                  10.79                               -33.91              24432550.0         -2.22                       0.0
+[2026-12-07T08:48:06.116+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT]   Channel               TOTAL      22519      22481        1907995900.0        1736532100.0           -171463800.0                  -8.99                               100.00            -129960800.0         -0.92                       0.0
+[2026-12-07T08:48:06.117+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT]  Category               Combo       3029       2256         380060100.0         277854650.0           -102205450.0                 -26.89                                59.61             -66517450.0         -0.74                       0.0
+[2026-12-07T08:48:06.117+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT]  Category             Tra Sua       2921       2491         281400250.0         228852250.0            -52548000.0                 -18.67                                30.65             -37467000.0         -1.10                       0.0
+[2026-12-07T08:48:06.117+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT]  Category          Ca Phe May       4462       4063         392825600.0         340855250.0            -51970350.0                 -13.23                                30.31             -39012350.0         -1.08                       0.0
+[2026-12-07T08:48:06.117+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT]  Category           Banh Ngot       2933       2350         190706500.0         144940250.0            -45766250.0                 -24.00                                26.69             -28232250.0         -1.07                       0.0
+[2026-12-07T08:48:06.117+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT]  Category      Ca Phe Dac San       1555       1350         133320000.0         115252500.0            -18067500.0                 -13.55                                10.54             -13885500.0         -1.42                       0.0
+[2026-12-07T08:48:06.117+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT]  Category        Tra Trai Cay       2952       3021         245674800.0         240903700.0             -4771100.0                  -1.94                                 2.78              -7549100.0         -1.76                       0.0
+[2026-12-07T08:48:06.117+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT]  Category Ca Phe Truyen Thong       4667       6950         284008650.0         387873500.0            103864850.0                  36.57                               -60.58              62702850.0         -2.92                       0.0
+[2026-12-07T08:48:06.117+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT]  Category               TOTAL      22519      22481        1907995900.0        1736532100.0           -171463800.0                  -8.99                               100.00            -129960800.0         -0.92                       0.0
+[2026-12-07T08:48:06.117+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT]    Region            Mien Nam       9378       9409         801134300.0         734627550.0            -66506750.0                  -8.30                                38.79             -50782250.0         -0.90                       0.0
+[2026-12-07T08:48:06.117+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT]    Region            Mien Bac       7500       7521         633160150.0         573774800.0            -59385350.0                  -9.38                                34.63             -44737850.0         -0.92                       0.0
+[2026-12-07T08:48:06.117+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT]    Region          Mien Trung       5641       5551         473701450.0         428129750.0            -45571700.0                  -9.62                                26.58             -34440700.0         -0.96                       0.0
+[2026-12-07T08:48:06.117+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT]    Region               TOTAL      22519      22481        1907995900.0        1736532100.0           -171463800.0                  -8.99                               100.00            -129960800.0         -0.92                       0.0
+[2026-12-07T08:48:06.117+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT] --- 2b. Hoan thanh chi tieu theo 12 Cua hang (Targets) ---
+[2026-12-07T08:48:06.118+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT]   unit_id           unit_name     region store_tier  net_revenue  target_revenue  variance_vs_target_vnd  achieved_pct
+[2026-12-07T08:48:06.119+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT]  MS_CT_01  Moc Sang Ninh Kieu   Mien Nam   Standard  306057800.0     320935000.0             -14877200.0         95.36
+[2026-12-07T08:48:06.119+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT]  MS_HN_01  Moc Sang Hoan Kiem   Mien Bac   Flagship  295643550.0     309813000.0             -14169450.0         95.43
+[2026-12-07T08:48:06.119+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT]  MS_HN_02   Moc Sang Cau Giay   Mien Bac   Standard  304792600.0     319159000.0             -14366400.0         95.50
+[2026-12-07T08:48:06.119+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT] MS_HCM_01 Moc Sang Nguyen Hue   Mien Nam   Flagship  305693800.0     318097000.0             -12403200.0         96.10
+[2026-12-07T08:48:06.119+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT] MS_HCM_03    Moc Sang Thu Duc   Mien Nam   Standard  304025850.0     315082000.0             -11056150.0         96.49
+[2026-12-07T08:48:06.119+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT]  MS_HN_03    Moc Sang Ha Dong   Mien Bac   Standard  304071450.0     315011000.0             -10939550.0         96.53
+[2026-12-07T08:48:06.119+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT] MS_HCM_04     Moc Sang Quan 7   Mien Nam      Kiosk  304125900.0     314569000.0             -10443100.0         96.68
+[2026-12-07T08:48:06.119+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT]  MS_HP_01  Moc Sang Hai Phong   Mien Bac   Standard  302427350.0     311203000.0              -8775650.0         97.18
+[2026-12-07T08:48:06.119+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT]  MS_NT_01  Moc Sang Nha Trang Mien Trung   Standard  302378100.0     309518000.0              -7139900.0         97.69
+[2026-12-07T08:48:06.119+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT]  MS_DN_01   Moc Sang Hai Chau Mien Trung   Flagship  302659150.0     309660000.0              -7000850.0         97.74
+[2026-12-07T08:48:06.119+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT]  MS_DN_02    Moc Sang Son Tra Mien Trung      Kiosk  296793950.0     299777000.0              -2983050.0         99.00
+[2026-12-07T08:48:06.119+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT] MS_HCM_02  Moc Sang Phu Nhuan   Mien Nam   Standard  315858500.0     318585000.0              -2726500.0         99.14
+[2026-12-07T08:48:06.119+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT] --- 2c. Hoan thanh chi tieu Quarter x Region ---
+[2026-12-07T08:48:06.120+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT] quarter     region  net_revenue  target_revenue  achieved_pct
+[2026-12-07T08:48:06.120+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT] Q3_2025   Mien Bac  633160150.0     657578000.0         96.29
+[2026-12-07T08:48:06.120+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT] Q3_2025   Mien Nam  801134300.0     839166000.0         95.47
+[2026-12-07T08:48:06.120+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT] Q3_2025 Mien Trung  473701450.0     482865000.0         98.10
+[2026-12-07T08:48:06.120+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT] Q4_2025   Mien Bac  573774800.0     597608000.0         96.01
+[2026-12-07T08:48:06.120+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT] Q4_2025   Mien Nam  734627550.0     748102000.0         98.20
+[2026-12-07T08:48:06.120+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT] Q4_2025 Mien Trung  428129750.0     436090000.0         98.17
+[2026-12-07T08:48:06.130+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT] --- 2d. Kiem chung H2 qua PVM Q3 -> Q4 theo Category (Net Revenue) ---
+[2026-12-07T08:48:06.130+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT]                            PE_VND        VE_VND       ME_VND  Total_Delta_VND
+[2026-12-07T08:48:06.130+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT] category                                                                     
+[2026-12-07T08:48:06.130+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT] Banh Ngot           -4.174983e+06 -5.558115e+07  13989884.20      -45766250.0
+[2026-12-07T08:48:06.130+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT] Ca Phe Dac San      -5.073554e+06 -1.260181e+07   -392136.76      -18067500.0
+[2026-12-07T08:48:06.130+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT] Ca Phe May          -2.134814e+07 -2.950668e+07  -1115539.29      -51970350.0
+[2026-12-07T08:48:06.130+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT] Ca Phe Truyen Thong -3.775002e+07  1.955842e+08 -53969313.83      103864850.0
+[2026-12-07T08:48:06.130+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT] Combo               -8.047446e+06 -6.331641e+07 -30841596.33     -102205450.0
+[2026-12-07T08:48:06.130+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT] Tra Sua             -1.112653e+07 -3.672966e+07  -4691805.91      -52548000.0
+[2026-12-07T08:48:06.130+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT] Tra Trai Cay        -1.456561e+07  9.886785e+06    -92272.61       -4771100.0
+[2026-12-07T08:48:06.130+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT] TOTAL               -1.020863e+08  7.735257e+06 -77112780.51     -171463800.0
+[2026-12-07T08:48:06.155+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT] --- 3. PHAN TICH THOI GIAN CHO & MAU TU NGUYEN (Voluntary Response Bias) ---
+[2026-12-07T08:48:06.156+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT] Tong don COMPLETED co phan hoi: 12600 / 45000 (28.00%)
+[2026-12-07T08:48:06.157+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT] sales_channel  completed_orders  feedback_orders  wait_mean  wait_median  wait_std  score_mean  score_median  score_std  feedback_rate_pct
+[2026-12-07T08:48:06.157+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT]  Giao_Tan_Noi             16137             4521      21.93         22.0      6.53        3.47           3.5       0.58              28.02
+[2026-12-07T08:48:06.157+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT]       Mang_Di              9545             2649       7.01          7.0      2.55        4.42           4.4       0.39              27.75
+[2026-12-07T08:48:06.157+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT]      Tai_Quan             19318             5430       9.02          9.0      3.02        4.30           4.3       0.42              28.11
+[2026-12-07T08:48:06.157+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT] Theo Quy:
+[2026-12-07T08:48:06.157+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT] quarter  completed_orders  feedback_orders  wait_mean  score_mean  feedback_rate_pct
+[2026-12-07T08:48:06.157+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT] Q3_2025             22519             6353      11.52        4.14              28.21
+[2026-12-07T08:48:06.157+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT] Q4_2025             22481             6247      14.93        3.91              27.79
+[2026-12-07T08:48:06.157+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT] Phan bo comment_tag trong events (COMPLETED): {'Hai long': 13515, 'Gia tot': 2089, 'Giao cham': 343}
+[2026-12-07T08:48:06.157+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STDOUT] Phan bo muc diem cuc doan vs trung tinh: {'pct_ge_4_5': 27.86, 'pct_le_2_5': 2.0, 'pct_mid_3_0_to_4_0': 70.14}
+[2026-12-07T08:48:06.198+07:00] [SKILL_3_KPI_DIAGNOSTIC] [STAGE_END] Completed skills/skill_3_kpi_diagnostic/run_skill_3_kpi.py in 1315.88 ms (exit_code=0)
+[2026-12-07T08:48:06.216+07:00] [HITL_GATE_2] [HITL_CHECK] Pre-Join Anti-Fan-Out & Financial Reconciliation Gate assertions PASSED (5/5 checks). Metrics={"pre_join_rows": 47880, "post_join_rows": 47880, "events_diff_net_rev": 0.0, "completed_net_revenue_vnd": 3644528000.0, "overall_target_achievement_pct": 96.89, "max_variance_reconciliation_err": 0.0}
+[2026-12-07T08:48:06.216+07:00] [HITL_GATE_2] [HITL_SIGNOFF] SIGN-OFF RECORDED: decision=APPROVED_ZERO_FANOUT_RECONCILED | reviewer_role=Analytics Architect (Join Integrity & Financial Control) | signed_at=2026-12-07T08:48:06.216+07:00
+[2026-12-07T08:48:06.217+07:00] [HITL_GATE_3] [HITL_CHECK] Executive Release Gate (Statistical & Financial Governance) assertions PASSED (4/4 checks). Metrics={"feedback_completed_orders": 12600, "feedback_coverage_pct_completed": 28.0, "spearman_rho": -0.7533, "pearson_r": -0.8042, "q3_to_q4_delta_net_rev_vnd": -171463800.0, "overall_promo_dilution_ratio_pct": 9.34}
+[2026-12-07T08:48:06.217+07:00] [HITL_GATE_3] [HITL_WARNING] ADVISORY WARNING: Correlation != Causation: Spearman rho = -0.7533 & Pearson r = -0.8042 require controlling confounders (channel mix, peak day_part, corporate PTY_05 batch wait times).
+[2026-12-07T08:48:06.217+07:00] [HITL_GATE_3] [HITL_WARNING] ADVISORY WARNING: Voluntary Response Bias: only 12,600/45,000 (28.0%) COMPLETED orders have voluntary feedback in events.csv.
+[2026-12-07T08:48:06.217+07:00] [HITL_GATE_3] [HITL_WARNING] ADVISORY WARNING: Financial Action Sign-off: Q4 Giao_Tan_Noi promo cap restructuring approved for controlled A/B experiment rather than abrupt removal.
+[2026-12-07T08:48:06.217+07:00] [HITL_GATE_3] [HITL_SIGNOFF] SIGN-OFF RECORDED: decision=APPROVED_WITH_STATISTICAL_CAVEATS | reviewer_role=Business Analytics & Finance Lead | signed_at=2026-12-07T08:48:06.217+07:00
+[2026-12-07T08:48:06.217+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STAGE_START] Starting subprocess: C:\Users\dangn\OneDrive\AGENT-QT1\.python312\python.exe skills/skill_4_qa_testing_deploy/run_skill_4_qa.py
+[2026-12-07T08:48:07.649+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT] ==========================================================================================
+[2026-12-07T08:48:07.649+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT] SKILL 4 (TASK 5): KET QUA 8/8 TEST CASES & REPRODUCTION BUGS
+[2026-12-07T08:48:07.649+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT] ==========================================================================================
+[2026-12-07T08:48:07.650+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT] {
+[2026-12-07T08:48:07.650+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]   "Test_1_Standardization": {
+[2026-12-07T08:48:07.650+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]     "status": "PASS",
+[2026-12-07T08:48:07.650+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]     "channels": [
+[2026-12-07T08:48:07.650+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]       "Giao_Tan_Noi",
+[2026-12-07T08:48:07.650+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]       "Mang_Di",
+[2026-12-07T08:48:07.650+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]       "Tai_Quan"
+[2026-12-07T08:48:07.650+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]     ],
+[2026-12-07T08:48:07.650+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]     "units_count": 12,
+[2026-12-07T08:48:07.650+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]     "valid_timestamps": 47880
+[2026-12-07T08:48:07.650+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]   },
+[2026-12-07T08:48:07.650+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]   "Test_2_Duplicates": {
+[2026-12-07T08:48:07.650+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]     "status": "PASS",
+[2026-12-07T08:48:07.650+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]     "duplicates_count": 480,
+[2026-12-07T08:48:07.650+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]     "clean_unique_record_id": true,
+[2026-12-07T08:48:07.650+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]     "clean_count": 47880
+[2026-12-07T08:48:07.650+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]   },
+[2026-12-07T08:48:07.650+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]   "Test_3_Quarantine": {
+[2026-12-07T08:48:07.650+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]     "status": "PASS",
+[2026-12-07T08:48:07.650+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]     "quarantine_count": 120,
+[2026-12-07T08:48:07.650+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]     "zero_deletion_sum": 48480,
+[2026-12-07T08:48:07.650+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]     "reasons": {
+[2026-12-07T08:48:07.650+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]       "UNKNOWN_ITEM_ID": 30,
+[2026-12-07T08:48:07.650+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]       "MISSING_OR_INVALID_ORDER_TIMESTAMP": 30,
+[2026-12-07T08:48:07.650+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]       "INVALID_QUANTITY_LE_ZERO": 30,
+[2026-12-07T08:48:07.650+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]       "MISSING_OR_INVALID_UNIT_PRICE": 30
+[2026-12-07T08:48:07.650+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]     }
+[2026-12-07T08:48:07.650+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]   },
+[2026-12-07T08:48:07.650+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]   "Test_4_Valid_Outliers_PTY05": {
+[2026-12-07T08:48:07.650+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]     "status": "PASS",
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]     "raw_pty05_qty_ge_20": 15,
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]     "retained_clean_pty05_qty_ge_20": 12,
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]     "quarantined_corrupt_pty05_qty_ge_20": 3,
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]     "quarantined_details": [
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]       {
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]         "record_id": "MS_REC_001251",
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]         "item_id": "ITM_999",
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]         "unit_price": 89000.0,
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]         "quantity": 39,
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]         "reason": "UNKNOWN_ITEM_ID"
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]       },
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]       {
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]         "record_id": "MS_REC_000451",
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]         "item_id": "ITM_999",
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]         "unit_price": 59000.0,
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]         "quantity": 38,
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]         "reason": "UNKNOWN_ITEM_ID"
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]       },
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]       {
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]         "record_id": "MS_REC_025101",
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]         "item_id": "ITM_03",
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]         "unit_price": NaN,
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]         "quantity": 27,
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]         "reason": "MISSING_OR_INVALID_UNIT_PRICE"
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]       }
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]     ],
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]     "clean_pty05_all_outliers_flagged": 98,
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]     "total_clean_outliers_flagged": 399
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]   },
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]   "Test_5_Anti_FanOut_Joins": {
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]     "status": "PASS",
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]     "pre_join_rows": 47880,
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]     "post_join_rows": 47880,
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]     "net_rev_pre_and_post": 3878175300.0,
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]     "net_rev_diff": 0.0,
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]     "target_join_rows": 72
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]   },
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]   "Test_6_Independent_KPI_Verification": {
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]     "status": "PASS",
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]     "ind_completed_orders": 45000,
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]     "ind_net_revenue": 3644528000.0,
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]     "ind_gross_margin_pct": 66.0576,
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]     "ind_aov": 80989.5111,
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]     "diff_vs_module": {
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]       "net_rev": 0.0,
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]       "gm_pct_rounded": 0.0,
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]       "aov_rounded": 0.0
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]     }
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]   },
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]   "Test_7_Idempotency_Replay_Batch": {
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]     "status": "PASS",
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]     "initial_clean_rows": 47880,
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]     "run1": {
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]       "incoming_rows": 150,
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]       "skipped_duplicate_rows": 100,
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]       "added_clean_rows": 50,
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]       "added_quarantine_rows": 0,
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]       "resulting_clean_rows": 47930,
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]       "resulting_net_rev_completed": 3649369700.0,
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]       "elapsed_ms": 12.613
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]     },
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]     "run2": {
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]       "incoming_rows": 150,
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]       "skipped_duplicate_rows": 150,
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]       "added_clean_rows": 0,
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]       "added_quarantine_rows": 0,
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]       "resulting_clean_rows": 47930,
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]       "resulting_net_rev_completed": 3649369700.0,
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]       "elapsed_ms": 11.251
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]     },
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]     "revenue_diff_run2_vs_run1": 0.0
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]   },
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]   "Test_8_Missing_Column_And_Rollback": {
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]     "status": "PASS",
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]     "exception_type": "MissingRequiredColumnError",
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]     "exception_message": "Thieu cot bat buoc: ['net_revenue']",
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]     "rolled_back": true,
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]     "rows_preserved": 47930,
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]     "net_revenue_preserved": 3883017000.0
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]   },
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]   "Bugs_Detected_And_Fixed": {
+[2026-12-07T08:48:07.651+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]     "Bug_1_Events_FanOut": {
+[2026-12-07T08:48:07.652+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]       "before_rows": 51227,
+[2026-12-07T08:48:07.652+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]       "after_rows": 47880,
+[2026-12-07T08:48:07.652+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]       "extra_fanout_rows": 3347,
+[2026-12-07T08:48:07.652+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]       "before_completed_net_rev": 3918999400.0,
+[2026-12-07T08:48:07.652+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]       "after_completed_net_rev": 3644528000.0,
+[2026-12-07T08:48:07.652+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]       "rev_inflation_vnd": 274471400.0
+[2026-12-07T08:48:07.652+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]     },
+[2026-12-07T08:48:07.652+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]     "Bug_2_Unstripped_UnitID_Whitespace": {
+[2026-12-07T08:48:07.652+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]       "before_unknown_unit_quarantined": 160,
+[2026-12-07T08:48:07.652+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]       "after_unknown_unit_quarantined": 0,
+[2026-12-07T08:48:07.652+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]       "valid_rows_rescued": 160
+[2026-12-07T08:48:07.652+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]     }
+[2026-12-07T08:48:07.652+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT]   }
+[2026-12-07T08:48:07.652+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STDOUT] }
+[2026-12-07T08:48:07.701+07:00] [SKILL_4_QA_TESTING_DEPLOY] [STAGE_END] Completed skills/skill_4_qa_testing_deploy/run_skill_4_qa.py in 1484.01 ms (exit_code=0)
+[2026-12-07T08:48:07.708+07:00] [ORCHESTRATOR] [PIPELINE_END] PIPELINE COMPLETED SUCCESSFULLY | QA=8/8 PASS | total_elapsed_ms=16209.16
